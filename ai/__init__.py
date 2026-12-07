@@ -1,0 +1,1 @@
+"""AI package placeholder for future OpenVINO-based flood prediction."""
