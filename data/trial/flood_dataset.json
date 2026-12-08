@@ -1,0 +1,6557 @@
+{
+  "schema_version": "prototype-1",
+  "sample_count": 200,
+  "city_count": 20,
+  "generator_seed": 2026,
+  "source": "synthetic numerical game simulator",
+  "source_sha256": {
+    "simulation/flood_engine.py": "72026de43fa9d40b78250057d838e22dd0d2b13fec39b239e876acd612afd29c",
+    "game/city_map.py": "16191b36e72854c4aaa467eeffb8d0546dacd4ef5011b62740519cc72c1163a7",
+    "game/tile.py": "ffd064496dcd84b47a33abc72a24fb86ec69e31465e629bf7056b945724dbc28",
+    "game/settings.py": "efe08bbccfe7896c1008f7102f4bfa345603f5facf0fc323758971edf8af3ea2"
+  },
+  "npz_sha256": "27aa45ee25cc449451aed2fcad80933aedb89ca79c55f0069d358d8faefad477",
+  "channels": [
+    "elevation",
+    "drainage_capacity",
+    "drainage_blockage",
+    "retention_pond",
+    "raised_road",
+    "relocated_residents",
+    "water_channel",
+    "residential",
+    "impervious_road",
+    "rainfall"
+  ],
+  "input_shape": [
+    200,
+    10,
+    15,
+    15
+  ],
+  "target_shape": [
+    200,
+    15,
+    15
+  ],
+  "dtype": "float32",
+  "target_units": "metres",
+  "target_time": "end of storm",
+  "duration_hours": 3.0,
+  "steps": 12,
+  "flood_threshold_m": 0.45,
+  "normalization": {
+    "elevation_divisor_m": 10.0,
+    "drainage_capacity_divisor": 100.0,
+    "rainfall_divisor_mm": 1000.0,
+    "blockage": "unchanged [0,1]",
+    "masks": "0 or 1",
+    "target": "unscaled metres"
+  },
+  "split_counts": {
+    "train": 140,
+    "val": 30,
+    "test": 30
+  },
+  "land_depth_statistics": {
+    "min_m": 0.0,
+    "max_m": 1.1704020500183105,
+    "mean_m": 0.2872103452682495,
+    "flooded_fraction": 0.2774285714285714
+  },
+  "limitations": [
+    "Synthetic labels only; no measured real-world flood depth.",
+    "Normalization constants are proposed; align with deployment contract before training.",
+    "Lake is a proxy for water channel; lake target depth is zero.",
+    "Fixed road layout and terrain template; seed splits vary other city features.",
+    "Permeability and detailed land use are not explicit channels; some label variation is not identifiable from X.",
+    "Rainfall bands are game stress tests, not calibrated three-hour Bengaluru storms."
+  ],
+  "samples": [
+    {
+      "index": 0,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 1,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 8,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 67.99857330322266,
+      "interventions": []
+    },
+    {
+      "index": 3,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 67.99857330322266,
+      "interventions": [
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 13,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 312.9525451660156,
+      "interventions": []
+    },
+    {
+      "index": 5,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 312.9525451660156,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 555.5534057617188,
+      "interventions": []
+    },
+    {
+      "index": 7,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 555.5534057617188,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 887.7861328125,
+      "interventions": []
+    },
+    {
+      "index": 9,
+      "city_seed": 2098500,
+      "split": "train",
+      "rainfall_mm": 887.7861328125,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 13,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 11,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 41.771583557128906,
+      "interventions": []
+    },
+    {
+      "index": 13,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 41.771583557128906,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 318.4494323730469,
+      "interventions": []
+    },
+    {
+      "index": 15,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 318.4494323730469,
+      "interventions": [
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 13,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 12,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 0,
+          "y": 13,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "intervention": "retention_pond"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 469.977783203125,
+      "interventions": []
+    },
+    {
+      "index": 17,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 469.977783203125,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 12,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 726.4029541015625,
+      "interventions": []
+    },
+    {
+      "index": 19,
+      "city_seed": 5460060,
+      "split": "train",
+      "rainfall_mm": 726.4029541015625,
+      "interventions": [
+        {
+          "x": 0,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 21,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 27.30518913269043,
+      "interventions": []
+    },
+    {
+      "index": 23,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 27.30518913269043,
+      "interventions": [
+        {
+          "x": 2,
+          "y": 13,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 291.7471008300781,
+      "interventions": []
+    },
+    {
+      "index": 25,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 291.7471008300781,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 9,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 630.5431518554688,
+      "interventions": []
+    },
+    {
+      "index": 27,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 630.5431518554688,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 13,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 986.3502197265625,
+      "interventions": []
+    },
+    {
+      "index": 29,
+      "city_seed": 8530815,
+      "split": "train",
+      "rainfall_mm": 986.3502197265625,
+      "interventions": [
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 12,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 31,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 0,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 70.22969055175781,
+      "interventions": []
+    },
+    {
+      "index": 33,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 70.22969055175781,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 12,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 152.03123474121094,
+      "interventions": []
+    },
+    {
+      "index": 35,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 152.03123474121094,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 577.0307006835938,
+      "interventions": []
+    },
+    {
+      "index": 37,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 577.0307006835938,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 860.1031494140625,
+      "interventions": []
+    },
+    {
+      "index": 39,
+      "city_seed": 8686960,
+      "split": "train",
+      "rainfall_mm": 860.1031494140625,
+      "interventions": [
+        {
+          "x": 6,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 41,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 2,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 75.88843536376953,
+      "interventions": []
+    },
+    {
+      "index": 43,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 75.88843536376953,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 14,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 203.50051879882812,
+      "interventions": []
+    },
+    {
+      "index": 45,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 203.50051879882812,
+      "interventions": [
+        {
+          "x": 6,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 350.1367492675781,
+      "interventions": []
+    },
+    {
+      "index": 47,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 350.1367492675781,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 12,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 12,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 997.2652587890625,
+      "interventions": []
+    },
+    {
+      "index": 49,
+      "city_seed": 1821960,
+      "split": "train",
+      "rainfall_mm": 997.2652587890625,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "retention_pond"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 51,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 13,
+          "y": 2,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 10,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 115.20832061767578,
+      "interventions": []
+    },
+    {
+      "index": 53,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 115.20832061767578,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 2,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 206.79684448242188,
+      "interventions": []
+    },
+    {
+      "index": 55,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 206.79684448242188,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 565.4734497070312,
+      "interventions": []
+    },
+    {
+      "index": 57,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 565.4734497070312,
+      "interventions": [
+        {
+          "x": 9,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 671.9569091796875,
+      "interventions": []
+    },
+    {
+      "index": 59,
+      "city_seed": 3846093,
+      "split": "train",
+      "rainfall_mm": 671.9569091796875,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 61,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 9,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "intervention": "retention_pond"
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 43.447784423828125,
+      "interventions": []
+    },
+    {
+      "index": 63,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 43.447784423828125,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 325.6661682128906,
+      "interventions": []
+    },
+    {
+      "index": 65,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 325.6661682128906,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 440.7561340332031,
+      "interventions": []
+    },
+    {
+      "index": 67,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 440.7561340332031,
+      "interventions": [
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 835.5094604492188,
+      "interventions": []
+    },
+    {
+      "index": 69,
+      "city_seed": 9437510,
+      "split": "train",
+      "rainfall_mm": 835.5094604492188,
+      "interventions": [
+        {
+          "x": 3,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 70,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 71,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 72,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 55.85213088989258,
+      "interventions": []
+    },
+    {
+      "index": 73,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 55.85213088989258,
+      "interventions": [
+        {
+          "x": 6,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 74,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 207.8104248046875,
+      "interventions": []
+    },
+    {
+      "index": 75,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 207.8104248046875,
+      "interventions": [
+        {
+          "x": 0,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 76,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 462.4780578613281,
+      "interventions": []
+    },
+    {
+      "index": 77,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 462.4780578613281,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 78,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 804.9505004882812,
+      "interventions": []
+    },
+    {
+      "index": 79,
+      "city_seed": 7156747,
+      "split": "train",
+      "rainfall_mm": 804.9505004882812,
+      "interventions": [
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 80,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 81,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 14,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 82,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 120.13854217529297,
+      "interventions": []
+    },
+    {
+      "index": 83,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 120.13854217529297,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 84,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 284.4901428222656,
+      "interventions": []
+    },
+    {
+      "index": 85,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 284.4901428222656,
+      "interventions": [
+        {
+          "x": 12,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 2,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 86,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 452.7824401855469,
+      "interventions": []
+    },
+    {
+      "index": 87,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 452.7824401855469,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 88,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 905.5826416015625,
+      "interventions": []
+    },
+    {
+      "index": 89,
+      "city_seed": 9706110,
+      "split": "train",
+      "rainfall_mm": 905.5826416015625,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 8,
+          "y": 14,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 9,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 90,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 91,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 13,
+          "y": 2,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 92,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 104.2493667602539,
+      "interventions": []
+    },
+    {
+      "index": 93,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 104.2493667602539,
+      "interventions": [
+        {
+          "x": 8,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 12,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 14,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 94,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 308.39697265625,
+      "interventions": []
+    },
+    {
+      "index": 95,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 308.39697265625,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 96,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 478.6824645996094,
+      "interventions": []
+    },
+    {
+      "index": 97,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 478.6824645996094,
+      "interventions": [
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 10,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 98,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 948.9780883789062,
+      "interventions": []
+    },
+    {
+      "index": 99,
+      "city_seed": 9290751,
+      "split": "train",
+      "rainfall_mm": 948.9780883789062,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 12,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 100,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 101,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 102,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 76.01313018798828,
+      "interventions": []
+    },
+    {
+      "index": 103,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 76.01313018798828,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 104,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 168.5004119873047,
+      "interventions": []
+    },
+    {
+      "index": 105,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 168.5004119873047,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 14,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 106,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 604.7445068359375,
+      "interventions": []
+    },
+    {
+      "index": 107,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 604.7445068359375,
+      "interventions": [
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 10,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 108,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 688.8445434570312,
+      "interventions": []
+    },
+    {
+      "index": 109,
+      "city_seed": 8336009,
+      "split": "train",
+      "rainfall_mm": 688.8445434570312,
+      "interventions": [
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "intervention": "retention_pond"
+        }
+      ]
+    },
+    {
+      "index": 110,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 111,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 112,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 59.128028869628906,
+      "interventions": []
+    },
+    {
+      "index": 113,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 59.128028869628906,
+      "interventions": [
+        {
+          "x": 6,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 13,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 114,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 222.5497589111328,
+      "interventions": []
+    },
+    {
+      "index": 115,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 222.5497589111328,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 116,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 612.10888671875,
+      "interventions": []
+    },
+    {
+      "index": 117,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 612.10888671875,
+      "interventions": [
+        {
+          "x": 6,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 14,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 118,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 727.2650146484375,
+      "interventions": []
+    },
+    {
+      "index": 119,
+      "city_seed": 9940186,
+      "split": "train",
+      "rainfall_mm": 727.2650146484375,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 14,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 14,
+          "intervention": "retention_pond"
+        }
+      ]
+    },
+    {
+      "index": 120,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 121,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "intervention": "retention_pond"
+        }
+      ]
+    },
+    {
+      "index": 122,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 52.354698181152344,
+      "interventions": []
+    },
+    {
+      "index": 123,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 52.354698181152344,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 10,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 14,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 124,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 345.1085205078125,
+      "interventions": []
+    },
+    {
+      "index": 125,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 345.1085205078125,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 126,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 495.4118347167969,
+      "interventions": []
+    },
+    {
+      "index": 127,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 495.4118347167969,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 128,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 826.000732421875,
+      "interventions": []
+    },
+    {
+      "index": 129,
+      "city_seed": 7500346,
+      "split": "train",
+      "rainfall_mm": 826.000732421875,
+      "interventions": [
+        {
+          "x": 10,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 12,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 130,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 131,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 132,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 107.56743621826172,
+      "interventions": []
+    },
+    {
+      "index": 133,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 107.56743621826172,
+      "interventions": [
+        {
+          "x": 2,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 134,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 307.9670104980469,
+      "interventions": []
+    },
+    {
+      "index": 135,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 307.9670104980469,
+      "interventions": [
+        {
+          "x": 9,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 10,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 136,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 511.6733093261719,
+      "interventions": []
+    },
+    {
+      "index": 137,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 511.6733093261719,
+      "interventions": [
+        {
+          "x": 13,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 13,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 138,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 939.3215942382812,
+      "interventions": []
+    },
+    {
+      "index": 139,
+      "city_seed": 4125425,
+      "split": "train",
+      "rainfall_mm": 939.3215942382812,
+      "interventions": [
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 140,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 141,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 10,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 8,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 142,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 75.51618194580078,
+      "interventions": []
+    },
+    {
+      "index": 143,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 75.51618194580078,
+      "interventions": [
+        {
+          "x": 9,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 10,
+          "y": 2,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 144,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 300.5019836425781,
+      "interventions": []
+    },
+    {
+      "index": 145,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 300.5019836425781,
+      "interventions": [
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 146,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 532.6734619140625,
+      "interventions": []
+    },
+    {
+      "index": 147,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 532.6734619140625,
+      "interventions": [
+        {
+          "x": 2,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 148,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 743.8123779296875,
+      "interventions": []
+    },
+    {
+      "index": 149,
+      "city_seed": 142527,
+      "split": "val",
+      "rainfall_mm": 743.8123779296875,
+      "interventions": [
+        {
+          "x": 13,
+          "y": 5,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 150,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 151,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 14,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 152,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 70.3364028930664,
+      "interventions": []
+    },
+    {
+      "index": 153,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 70.3364028930664,
+      "interventions": [
+        {
+          "x": 5,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 1,
+          "y": 14,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "intervention": "retention_pond"
+        }
+      ]
+    },
+    {
+      "index": 154,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 279.2652282714844,
+      "interventions": []
+    },
+    {
+      "index": 155,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 279.2652282714844,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 156,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 419.0978088378906,
+      "interventions": []
+    },
+    {
+      "index": 157,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 419.0978088378906,
+      "interventions": [
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 1,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 12,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 158,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 958.193115234375,
+      "interventions": []
+    },
+    {
+      "index": 159,
+      "city_seed": 1454318,
+      "split": "val",
+      "rainfall_mm": 958.193115234375,
+      "interventions": [
+        {
+          "x": 8,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 160,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 161,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 14,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 162,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 98.20305633544922,
+      "interventions": []
+    },
+    {
+      "index": 163,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 98.20305633544922,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 164,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 242.0935516357422,
+      "interventions": []
+    },
+    {
+      "index": 165,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 242.0935516357422,
+      "interventions": [
+        {
+          "x": 3,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 166,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 539.724365234375,
+      "interventions": []
+    },
+    {
+      "index": 167,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 539.724365234375,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "intervention": "retention_pond"
+        }
+      ]
+    },
+    {
+      "index": 168,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 957.957763671875,
+      "interventions": []
+    },
+    {
+      "index": 169,
+      "city_seed": 1957850,
+      "split": "val",
+      "rainfall_mm": 957.957763671875,
+      "interventions": [
+        {
+          "x": 2,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 170,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 171,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 172,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 88.0577163696289,
+      "interventions": []
+    },
+    {
+      "index": 173,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 88.0577163696289,
+      "interventions": [
+        {
+          "x": 12,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 13,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 174,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 262.1859436035156,
+      "interventions": []
+    },
+    {
+      "index": 175,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 262.1859436035156,
+      "interventions": [
+        {
+          "x": 4,
+          "y": 12,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 176,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 526.8145751953125,
+      "interventions": []
+    },
+    {
+      "index": 177,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 526.8145751953125,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 178,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 787.0819702148438,
+      "interventions": []
+    },
+    {
+      "index": 179,
+      "city_seed": 4919091,
+      "split": "test",
+      "rainfall_mm": 787.0819702148438,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 9,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 14,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 180,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 181,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 0,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "clean_drain"
+        }
+      ]
+    },
+    {
+      "index": 182,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 57.68985366821289,
+      "interventions": []
+    },
+    {
+      "index": 183,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 57.68985366821289,
+      "interventions": [
+        {
+          "x": 9,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 10,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 184,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 342.5642395019531,
+      "interventions": []
+    },
+    {
+      "index": 185,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 342.5642395019531,
+      "interventions": [
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 1,
+          "y": 13,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 186,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 460.7521667480469,
+      "interventions": []
+    },
+    {
+      "index": 187,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 460.7521667480469,
+      "interventions": [
+        {
+          "x": 12,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "intervention": "relocate_residents"
+        }
+      ]
+    },
+    {
+      "index": 188,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 904.735107421875,
+      "interventions": []
+    },
+    {
+      "index": 189,
+      "city_seed": 1745033,
+      "split": "test",
+      "rainfall_mm": 904.735107421875,
+      "interventions": [
+        {
+          "x": 10,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 190,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 0.0,
+      "interventions": []
+    },
+    {
+      "index": 191,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 0.0,
+      "interventions": [
+        {
+          "x": 2,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 3,
+          "y": 13,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 12,
+          "y": 10,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 192,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 124.91786193847656,
+      "interventions": []
+    },
+    {
+      "index": 193,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 124.91786193847656,
+      "interventions": [
+        {
+          "x": 3,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 194,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 162.40553283691406,
+      "interventions": []
+    },
+    {
+      "index": 195,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 162.40553283691406,
+      "interventions": [
+        {
+          "x": 1,
+          "y": 12,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 14,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "intervention": "retention_pond"
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 196,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 399.04608154296875,
+      "interventions": []
+    },
+    {
+      "index": 197,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 399.04608154296875,
+      "interventions": [
+        {
+          "x": 7,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 10,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 9,
+          "y": 2,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "intervention": "raise_road"
+        }
+      ]
+    },
+    {
+      "index": 198,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 822.01025390625,
+      "interventions": []
+    },
+    {
+      "index": 199,
+      "city_seed": 42,
+      "split": "test",
+      "rainfall_mm": 822.01025390625,
+      "interventions": [
+        {
+          "x": 3,
+          "y": 3,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "intervention": "clean_drain"
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 6,
+          "y": 11,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "intervention": "relocate_residents"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "intervention": "raise_road"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "intervention": "relocate_residents"
+        }
+      ]
+    }
+  ]
+}

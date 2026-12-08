@@ -1,0 +1,68 @@
+[
+  {
+    "size": 15,
+    "step_s": 120,
+    "peak_final_m": 0.3657241126156134,
+    "initial_m3": 0.0,
+    "rain_m3": 8099.999999999999,
+    "infiltration_m3": 0.0,
+    "drainage_m3": 0.0,
+    "final_m3": 8100.000000000029,
+    "residual_m3": -3.001332515850663e-11
+  },
+  {
+    "size": 15,
+    "step_s": 60,
+    "peak_final_m": 0.37013005940171273,
+    "initial_m3": 0.0,
+    "rain_m3": 8099.999999999999,
+    "infiltration_m3": 0.0,
+    "drainage_m3": 0.0,
+    "final_m3": 8100.000000000012,
+    "residual_m3": -1.2732925824820995e-11
+  },
+  {
+    "size": 15,
+    "step_s": 30,
+    "peak_final_m": 0.37264401495671545,
+    "initial_m3": 0.0,
+    "rain_m3": 8099.999999999999,
+    "infiltration_m3": 0.0,
+    "drainage_m3": 0.0,
+    "final_m3": 8100.000000000052,
+    "residual_m3": -5.275069270282984e-11
+  },
+  {
+    "size": 30,
+    "step_s": 120,
+    "peak_final_m": 0.6233494178457153,
+    "initial_m3": 0.0,
+    "rain_m3": 8099.999999999999,
+    "infiltration_m3": 0.0,
+    "drainage_m3": 0.0,
+    "final_m3": 8100.000000000032,
+    "residual_m3": -3.2741809263825417e-11
+  },
+  {
+    "size": 30,
+    "step_s": 60,
+    "peak_final_m": 0.6287817264619486,
+    "initial_m3": 0.0,
+    "rain_m3": 8099.999999999999,
+    "infiltration_m3": 0.0,
+    "drainage_m3": 0.0,
+    "final_m3": 8100.000000000036,
+    "residual_m3": -3.728928277269006e-11
+  },
+  {
+    "size": 30,
+    "step_s": 30,
+    "peak_final_m": 0.6283611655992454,
+    "initial_m3": 0.0,
+    "rain_m3": 8099.999999999999,
+    "infiltration_m3": 0.0,
+    "drainage_m3": 0.0,
+    "final_m3": 8100.000000000001,
+    "residual_m3": -1.8189894035458565e-12
+  }
+]

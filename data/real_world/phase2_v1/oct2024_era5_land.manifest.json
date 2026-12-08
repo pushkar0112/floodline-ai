@@ -1,0 +1,14 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.97&longitude=77.59&start_date=2024-10-20&end_date=2024-10-23&hourly=precipitation&models=era5_land&timezone=GMT&cell_selection=nearest&elevation=nan",
+  "sha256": "764f1425ce7fc6bfd0da7ef024270159a75c177001a4fcc874220b6067447af0",
+  "access_utc": "2026-12-08T13:44:01.986861+00:00",
+  "model": "era5_land",
+  "nominal_degrees": 0.1,
+  "latitude": 13.0,
+  "longitude": 77.600006,
+  "cadence": "hourly UTC",
+  "units": "mm preceding hour",
+  "source": "ECMWF Copernicus reanalysis via Open-Meteo",
+  "license": "CC BY 4.0",
+  "terms": "https://open-meteo.com/en/terms"
+}

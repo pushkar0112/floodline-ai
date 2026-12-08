@@ -1,0 +1,20 @@
+[
+  {
+    "action": "clean_drain",
+    "x": 1,
+    "y": 0,
+    "cost": 2000,
+    "avoided_exposure": 242,
+    "fewer_flooded": 1,
+    "max_local_increase_mm": 5.449000000000037
+  },
+  {
+    "action": "relocate_residents",
+    "x": 6,
+    "y": 0,
+    "cost": 8000,
+    "avoided_exposure": 194,
+    "fewer_flooded": 0,
+    "max_local_increase_mm": 0.0
+  }
+]

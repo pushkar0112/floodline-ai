@@ -1,0 +1,14 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.97&longitude=77.59&start_date=2022-09-03&end_date=2022-09-06&hourly=precipitation&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan",
+  "sha256": "f34813c2ee119e6a90b5a0b99ae3b4723d9981c25bb8f4c3a053887c8ef51420",
+  "access_utc": "2026-12-08T13:43:36.381302+00:00",
+  "model": "era5",
+  "nominal_degrees": 0.25,
+  "latitude": 13.0,
+  "longitude": 77.5,
+  "cadence": "hourly UTC",
+  "units": "mm preceding hour",
+  "source": "ECMWF Copernicus reanalysis via Open-Meteo",
+  "license": "CC BY 4.0",
+  "terms": "https://open-meteo.com/en/terms"
+}

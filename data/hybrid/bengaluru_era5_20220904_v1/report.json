@@ -1,0 +1,11 @@
+{
+  "development_only": true,
+  "simulator_labels": true,
+  "count": 24,
+  "wet": 20,
+  "min_mm": 0.0,
+  "median_mm": 0.7999999999999999,
+  "max_mm": 6.4,
+  "land_mae_m": 0.00012876420405421937,
+  "land_rmse_m": 0.000523951220516746
+}

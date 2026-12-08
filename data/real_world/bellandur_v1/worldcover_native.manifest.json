@@ -1,0 +1,22 @@
+{
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E075_Map.tif",
+  "provider": "ESA WorldCover 2021 v200",
+  "units": "categorical land cover, class 50 built-up",
+  "terms": "https://esa-worldcover.org/en/data-access",
+  "epoch": "2021",
+  "acquired": "2026-12-08T14:39:10.697032+00:00",
+  "crs": "EPSG:4326",
+  "bounds": [
+    77.6615,
+    12.9235,
+    77.66850000000001,
+    12.9305
+  ],
+  "resolution_degrees": 8.333333333333333e-05,
+  "time_resolution": "static",
+  "missing_value": 0.0,
+  "width": 84,
+  "height": 84,
+  "caveat": "Native pixel subset, rectangular envelope extends past study boundary",
+  "sha256": "9185e5a4ef79f5bc4bbd69051b19924d19850ff78b82745a19cf2078d49c8f34"
+}
