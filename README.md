@@ -1,186 +1,38 @@
-# Intel Safe Bengaluru
+# FLOODLINE AI | Intel Safe Bengaluru
 
-A professional, AI-powered urban flood prevention simulation game built with Python and Pygame.
+Manage a fictional 15-by-15 city under a simulated three-hour storm. The game runs a trained CNN through Intel OpenVINO on CPU. A separate Bellandur experiment explores how actual terrain and historical rainfall affect water storage.
 
-Developed for **Game for Good 2026**, Track 1 – PS01: Rebuild India – Intelligent Cities.
+## Launch on the project PC
 
-## Overview
-
-The player acts as Bengaluru's emergency commissioner, managing a limited budget
-to prepare the city for an upcoming monsoon. On Day 1 the foundation is complete:
-an interactive 15 × 15 city map, four interventions, budget management and a
-polished pixel-art strategy interface.
-
-Future days will add dynamic rainfall, water spreading, real-time flood animation,
-flood-depth prediction with a CNN, ONNX export and Intel OpenVINO inference.
-
-## Technology stack
-
-- Python 3.11+
-- Pygame 2.5+
-- Object-oriented, modular project structure
-- No external APIs, no AI integration yet (Day 1)
-
-## Installation
-
-### macOS (Apple Silicon / Intel)
-
-```bash
-# Create and activate a virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### Windows (Intel)
+From the repository root in PowerShell, use the existing Windows environment.
 
 ```powershell
-# Create and activate a virtual environment
-python -m venv .venv
-.venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
+.venv\Scripts\python main.py
+.venv\Scripts\python -m pytest tests -q
 ```
 
-## Running the game
+The game requires the existing models/flood_cnn.xml and .bin pair. The dataset and model hashes or paths in the project handover identify the original artifacts. For an additional Windows environment, use Python 3.11 and the CPU build of PyTorch, then install requirements.txt. The original environment remains the verified demo environment.
 
-From the project root:
+## Three-minute demo
 
-```bash
-python main.py
+1. Change the rainfall with the slider. Press F for the depth overlay, D for details and B for the original-city comparison. The displayed inference time is measured on the running PC.
+2. Select an intervention with 1 through 4 and click an eligible tile. Compare the city before and after at identical rainfall. A relocation changes exposure even when flood depth stays the same.
+3. Press A on the map for a budget-aware recommendation. The search takes a moment. The notification gives suggested tiles and the JSON report in results/scenario_reports contains costs, local depth increases, the no-action baseline and both search strategies. Purchases remain under player control.
+4. Press T to cycle between disjoint-window ERA5 development peaks. The title gives the source and UTC end time. Arrow keys or the slider return to a game scenario.
+5. Press G for the Bellandur terrain and mapped infrastructure preview. Press G or Escape to return. Geographic routing results are available in results/bellandur_v1/storage.png.
+
+## Reproduction and evidence
+
+```powershell
+.venv\Scripts\python station_events.py
+.venv\Scripts\python rainfall_phase2.py
+.venv\Scripts\python bellandur_pilot.py
+.venv\Scripts\python pilot_rasters.py
+.venv\Scripts\python bellandur_replay.py
+.venv\Scripts\python compare_terrain.py
+.venv\Scripts\python audit_surrogate.py
 ```
 
-(or `python3 main.py` on macOS).
+The first acquisitions need network access. Cached raw inputs have source manifests. The optional WorldPop request can report an unsupported range request. Original training, export and generation scripts write V1 files and are unnecessary for this demo.
 
-## Project structure
-
-```
-intel-safe-bengaluru/
-├── main.py                 # Entry point and game loop
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── game/
-│   ├── __init__.py
-│   ├── settings.py         # Constants, colours, sizes
-│   ├── city_map.py         # 15x15 grid generation and management
-│   ├── tile.py             # Tile dataclass (environmental + gameplay state)
-│   ├── districts.py        # District definitions
-│   ├── interventions.py    # Intervention metadata and placement validation
-│   ├── budget.py           # Budget management
-│   ├── renderer.py         # All Pygame drawing
-│   └── ui.py               # Font loading and UI helpers
-├── simulation/
-│   └── __init__.py         # Placeholder for future flood simulation
-├── ai/
-│   └── __init__.py         # Placeholder for future OpenVINO inference
-├── assets/                 # (empty) future sprites / sounds
-├── data/                   # (empty) future datasets
-└── tests/
-    ├── test_budget.py
-    └── test_interventions.py
-```
-
-## Game controls
-
-| Key / Mouse | Action |
-|---|---|
-| Left Mouse Button | Select tile or apply intervention |
-| Right Mouse Button | Cancel intervention selection |
-| Keys 1–4 | Select intervention |
-| Escape | Cancel current selection |
-| R | Reset city (with confirmation) |
-| H | Toggle help and controls |
-
-## Interventions
-
-| Intervention | Cost | Valid on |
-|---|---:|---|
-| Clean Stormwater Drains | ₹2,000 | Drainage tiles |
-| Build Retention Pond | ₹6,000 | Empty construction land |
-| Raise Road Elevation | ₹4,000 | Road tiles |
-| Relocate Vulnerable Residents | ₹8,000 | Residential tiles |
-
-## Modules
-
-- **main.py** – Initialises Pygame, owns the game loop and event handling,
-  manages selection / hover / preview state and coordinates rendering.
-- **game/settings.py** – Single source of truth for window size, grid size,
-  colours, tile types, district names, intervention ids / costs / valid tiles.
-- **game/city_map.py** – Builds the deterministic 15 × 15 grid, assigns
-  districts, places roads/buildings/parks/lakes/drains logically and exposes
-  `export_grid()` for the future simulation engine.
-- **game/tile.py** – `Tile` dataclass storing elevation, drainage capacity,
-  blockage, permeability, population, water level and applied intervention.
-- **game/districts.py** – District definitions with tints and descriptions.
-- **game/interventions.py** – Intervention metadata and `is_valid_placement()`.
-- **game/budget.py** – Budget state, deductions, expenditure and reset.
-- **game/renderer.py** – All drawing: tiles, highlights, panels, overlays.
-- **game/ui.py** – Font loading and money formatting.
-
-## Game loop and event handling
-
-1. Pygame is initialised and a 1280 × 800 window is created.
-2. A `CityMap` (seeded, deterministic) and a `Budget` (₹50,000) are created.
-3. Each frame:
-   - Process events (quit, keys, mouse).
-   - Update hover / preview state based on mouse position.
-   - Render: top bar, grid, left panel, right panel, bottom panel.
-   - Flip the display and tick the clock at ~60 FPS.
-
-Left-click either selects a tile for inspection or applies the currently
-selected intervention (with validation). Right-click / Escape cancels.
-
-## Instructions for the teammate (future simulation engine)
-
-The `Tile` dataclass and `CityMap.export_grid()` provide everything needed:
-
-```python
-from game.city_map import CityMap
-city = CityMap(seed=42)
-grid = city.export_grid()   # list of 15 rows, each 15 dicts
-```
-
-Each cell dict contains: `x, y, district, tile_type, elevation,
-drainage_capacity, drainage_blockage, surface_permeability, population,
-water_level, intervention`.
-
-To integrate dynamic rainfall / water spreading / flood animation:
-
-1. Add a `simulation/` module that consumes the exported grid.
-2. Mutate `Tile.water_level` and propagate between neighbours.
-3. Re-render using the existing renderer (water level is already drawn as a
-   blue overlay).
-4. For AI: export the grid as a NumPy array, run the OpenVINO model, and
-   write predicted depths back into `water_level`.
-
-Do **not** modify `game/` internals for simulation logic – keep rendering,
-game logic and simulation separate.
-
-## Day 1 testing checklist
-
-- [ ] Game window opens at 1280 × 800 with correct title.
-- [ ] 15 × 15 grid renders with three distinct districts.
-- [ ] Roads connect naturally; buildings / parks / lakes / drains placed logically.
-- [ ] Left panel shows all four interventions with costs.
-- [ ] Keys 1–4 select interventions; selection highlighted.
-- [ ] Hovering a tile shows green (valid) or red (invalid) highlight.
-- [ ] Left-click applies a valid intervention; budget decreases.
-- [ ] Invalid placement shows a notification and does not deduct money.
-- [ ] Duplicate intervention on same tile is blocked.
-- [ ] Insufficient budget blocks purchase with a warning.
-- [ ] Right panel shows tile properties when a tile is selected.
-- [ ] Reset (R) restores city and budget after confirmation.
-- [ ] Help overlay (H) displays controls.
-- [ ] Escape cancels selection.
-- [ ] Game runs at ~60 FPS without errors.
-- [ ] Unit tests pass: `pytest tests/`.
-
-## Notes
-
-- All environmental values are simulated game data.
-- Costs are fictional gameplay-balancing values.
-- No AI predictions or hardcoded performance metrics are included (Day 1).
+[Engineering report, model card, data credits and submission checklist](docs/FINAL_ENGINEERING_REPORT.md) · [Rainfall analysis](docs/RAINFALL_PHASE2.md) · [Session handover](docs/PROJECT_STATUS.md)

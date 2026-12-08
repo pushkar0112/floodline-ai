@@ -1,0 +1,12 @@
+{
+  "provider": "OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "crs": "EPSG:4326",
+  "extent": "77.660511,12.922577,77.669489,12.931423",
+  "cadence": "snapshot at retrieval",
+  "units": "degrees",
+  "resolution": "vector, variable completeness",
+  "url": "https://api.openstreetmap.org/api/0.6/map?bbox=77.660511,12.922577,77.669489,12.931423",
+  "acquired": "2026-12-08T14:34:24.941546+00:00",
+  "sha256": "534c3fce5bfe1ea6a483d68a8daa7ebf0b9fbb3e172206755d00c70dd06e1228"
+}

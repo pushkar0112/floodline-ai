@@ -1,0 +1,18 @@
+{
+  "provider": "NOAA NCEI Global Hourly (ISD)",
+  "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/43295099999.csv",
+  "sha256": "1c2c3248301fac5a208e792fab74b0d14a4b6ec6b0b4e047318b3342b084b14b",
+  "acquired_utc": "2026-12-08T14:36:28.645111+00:00",
+  "coverage_year": 2024,
+  "station": "43295099999 BANGALORE",
+  "point": [
+    12.9666666,
+    77.5833333
+  ],
+  "units": "AA1-AA4 tenths of mm and explicit accumulation hours",
+  "temporal_resolution": "irregular station reports, UTC end times",
+  "spatial_resolution": "station point",
+  "crs": "geographic latitude/longitude, source datum unspecified",
+  "terms": "https://www.ncei.noaa.gov/access/disclaimer",
+  "limitations": "Retain condition and QC flags. Duplicate and missing reports possible."
+}

@@ -1,0 +1,22 @@
+{
+  "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N12_00_E077_00_DEM/Copernicus_DSM_COG_10_N12_00_E077_00_DEM.tif",
+  "provider": "Copernicus DEM GLO-30, ESA/Airbus",
+  "units": "metres EGM2008, surface elevation",
+  "terms": "https://registry.opendata.aws/copernicus-dem/",
+  "epoch": "multi-year TanDEM-X acquisition",
+  "acquired": "2026-12-08T14:38:53.093320+00:00",
+  "crs": "EPSG:4326",
+  "bounds": [
+    77.66125000000001,
+    12.923472222222223,
+    77.66875,
+    12.930694444444445
+  ],
+  "resolution_degrees": 0.0002777777777777778,
+  "time_resolution": "static",
+  "missing_value": null,
+  "width": 27,
+  "height": 26,
+  "caveat": "Native pixel subset, rectangular envelope extends past study boundary",
+  "sha256": "2f69388883b39c675768cde967102dd7234ad15e19dfa93a08a430992c234d8b"
+}

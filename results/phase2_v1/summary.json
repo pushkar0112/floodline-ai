@@ -1,0 +1,81 @@
+{
+  "events": [
+    {
+      "event": "sep2022",
+      "model": "era5",
+      "point": [
+        13.0,
+        77.5
+      ],
+      "aligned_24h_mm": 14.4,
+      "maximum_24h_mm": 14.4,
+      "aligned_peak_3h_mm": 6.5,
+      "peak_3h_mm": 7.4,
+      "peak_3h_end_utc": "2022-09-06T15:00:00Z",
+      "disjoint_windows": 32,
+      "disjoint_quantiles_mm": [
+        0.0,
+        0.45,
+        4.204999999999999,
+        6.4
+      ]
+    },
+    {
+      "event": "oct2024",
+      "model": "era5",
+      "point": [
+        13.0,
+        77.5
+      ],
+      "aligned_24h_mm": 13.9,
+      "maximum_24h_mm": 28.2,
+      "aligned_peak_3h_mm": 6.0,
+      "peak_3h_mm": 11.8,
+      "peak_3h_end_utc": "2024-10-22T13:00:00Z",
+      "disjoint_windows": 32,
+      "disjoint_quantiles_mm": [
+        0.0,
+        0.8,
+        7.67,
+        9.7
+      ]
+    }
+  ],
+  "unavailable": [
+    {
+      "event": "sep2022",
+      "model": "era5_land",
+      "missing_hours": 96
+    },
+    {
+      "event": "oct2024",
+      "model": "era5_land",
+      "missing_hours": 96
+    }
+  ],
+  "v1_count": 5000,
+  "v1_quantiles_mm": [
+    0.0,
+    243.65280151367188,
+    918.0040466308594,
+    998.8896484375
+  ],
+  "development_seeds": [
+    81000001,
+    81000002
+  ],
+  "reserved_seeds": [
+    82000001,
+    82000002
+  ],
+  "development_event_groups": [
+    "sep2022",
+    "oct2024"
+  ],
+  "reserved_event": {
+    "id": "jun2024",
+    "start_utc": "2024-06-01T00:00Z",
+    "end_utc": "2024-06-05T00:00Z",
+    "rule": "Exclude all overlapping intervals and source variants from development"
+  }
+}

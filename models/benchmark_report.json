@@ -1,0 +1,55 @@
+{
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "available_devices": [
+        "CPU",
+        "GPU.0",
+        "GPU.1"
+    ],
+    "threads": 8,
+    "batch_size": 1,
+    "warmup_runs": 50,
+    "benchmark_runs": 500,
+    "test_samples": 750,
+    "precision": "FP32",
+    "versions": {
+        "pytorch": "2.15.0+cpu",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5"
+    },
+    "numerical_verification": {
+        "onnx_max_difference_m": 3.5762786865234375e-07,
+        "openvino_max_difference_m": 4.76837158203125e-07
+    },
+    "openvino_test_metrics": {
+        "mae_m": 0.005872131871325629,
+        "rmse_m": 0.009368918907701118,
+        "precision": 0.9901049893152467,
+        "recall": 0.9869871260535333,
+        "f1": 0.9885435992578849
+    },
+    "benchmarks": {
+        "pytorch": {
+            "mean_ms": 0.3245370005024597,
+            "median_ms": 0.3025499900104478,
+            "p95_ms": 0.5129450059030205,
+            "min_ms": 0.24170000688172877,
+            "inferences_per_second": 3081.3127577187333
+        },
+        "onnxruntime": {
+            "mean_ms": 0.1497437996440567,
+            "median_ms": 0.1483000087318942,
+            "p95_ms": 0.16360499430447817,
+            "min_ms": 0.12260000221431255,
+            "inferences_per_second": 6678.072830908627
+        },
+        "openvino": {
+            "mean_ms": 0.23555520008085296,
+            "median_ms": 0.23774999135639518,
+            "p95_ms": 0.31335499952547247,
+            "min_ms": 0.16840000171214342,
+            "inferences_per_second": 4245.289425394794
+        }
+    },
+    "openvino_speedup_vs_pytorch": 1.272555209295109
+}

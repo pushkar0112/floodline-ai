@@ -1,0 +1,12 @@
+{
+  "provider": "Mapzen AWS Terrain Tiles",
+  "license": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "crs": "EPSG:3857",
+  "extent": "XYZ 13/5863/3799",
+  "units": "metres",
+  "resolution": "256 px per tile, about 19 m sampling",
+  "time": "static mosaic, survey date unknown",
+  "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/5863/3799.png",
+  "acquired": "2026-12-08T14:34:26.493689+00:00",
+  "sha256": "c5c71186c1631a334c53aaf4c8e05d0653cd954af57e06bb1138a72c2c3cdbb3"
+}
