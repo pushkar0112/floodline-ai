@@ -42,6 +42,20 @@ def screen_to_grid(px: int, py: int) -> Optional[Tuple[int, int]]:
 # Tile drawing
 # ---------------------------------------------------------------------------
 
+def _fit_width(rendered: pygame.Surface, max_width: int) -> pygame.Surface:
+    """Shrink a rendered label proportionally so it is never clipped.
+
+    Scaling both dimensions keeps the glyphs legible instead of squashing
+    them horizontally.
+    """
+    if max_width <= 0 or rendered.get_width() <= max_width:
+        return rendered
+    ratio = max_width / rendered.get_width()
+    return pygame.transform.smoothscale(
+        rendered, (max_width, max(1, int(rendered.get_height() * ratio)))
+    )
+
+
 def _draw_base_tile(surface: pygame.Surface, rect: pygame.Rect, tile: Tile) -> None:
     """Draw the district tint background for a tile."""
     district_tint = {
@@ -268,7 +282,7 @@ def draw_top_bar(surface, fonts, title_text: str, budget_str: str,
     surface.blit(weather_surf, (700, 18))
 
     # Hint
-    hint_surf = fonts["small"].render("Keys 1-4 select intervention | R reset | H help | Esc cancel", True, settings.GREY)
+    hint_surf = fonts["small"].render("1-4 pick | F B D view | T A G tools | H help", True, settings.GREY)
     surface.blit(hint_surf, (900, 22))
 
 
@@ -302,13 +316,18 @@ def draw_left_panel(surface, fonts, interventions, selected_intervention: Option
         pygame.draw.circle(surface, settings.WHITE, (btn_rect.x + 16, btn_rect.centery), 8, 1)
 
         # Name
-        name_surf = fonts["body"].render(iv.name, True, settings.WHITE)
+        label_width = btn_rect.width - 40
+        name_surf = _fit_width(
+            fonts["body"].render(iv.name, True, settings.WHITE), label_width
+        )
         surface.blit(name_surf, (btn_rect.x + 32, btn_rect.y + 8))
         # Cost
         cost_surf = fonts["small"].render(f"Cost: Rs. {iv.cost:,}", True, settings.AMBER)
         surface.blit(cost_surf, (btn_rect.x + 32, btn_rect.y + 28))
         # Hint
-        hint_surf = fonts["small"].render(iv.hint, True, settings.GREY)
+        hint_surf = _fit_width(
+            fonts["small"].render(iv.hint, True, settings.GREY), label_width
+        )
         surface.blit(hint_surf, (btn_rect.x + 32, btn_rect.y + 44))
 
         y += 72
@@ -355,19 +374,27 @@ def draw_right_panel(surface, fonts, tile: Optional[Tile], budget) -> None:
         ("Drainage block.", f"{tile.drainage_blockage:.2f}"),
         ("Permeability", f"{tile.surface_permeability:.2f}"),
         ("Population", str(tile.population)),
-        ("Water level", f"{tile.water_level:.2f} m"),
         ("Intervention", tile.intervention if tile.intervention else "None"),
     ]
 
     for label, value in rows:
         ls = fonts["small"].render(label, True, settings.GREY)
         surface.blit(ls, (panel_x + 12, y))
-        vs = fonts["body"].render(str(value), True, settings.WHITE)
+        vs = _fit_width(
+            fonts["body"].render(str(value), True, settings.WHITE),
+            settings.RIGHT_PANEL_WIDTH - 24,
+        )
         surface.blit(vs, (panel_x + 12, y + 14))
         y += 34
 
+    # The legacy tile field is not a model prediction, so label the source.
+    surface.blit(
+        fonts["small"].render("AI depth: see AI panel", True, settings.GREY),
+        (panel_x + 12, y),
+    )
+
     # Budget summary at bottom of right panel
-    y = panel.bottom - 70
+    y = panel.bottom - 54
     pygame.draw.line(surface, settings.PANEL_BORDER, (panel_x + 8, y), (panel_x + settings.RIGHT_PANEL_WIDTH - 8, y), 1)
     y += 6
     b1 = fonts["small"].render(f"Spent: Rs. {budget.total_spent:,}", True, settings.AMBER)
@@ -375,12 +402,10 @@ def draw_right_panel(surface, fonts, tile: Optional[Tile], budget) -> None:
     y += 16
     b2 = fonts["small"].render(f"Interventions: {budget.intervention_count}", True, settings.GREEN)
     surface.blit(b2, (panel_x + 12, y))
-    y += 16
-    b3 = fonts["small"].render(f"Total pop.: {tile and 'see map'}", True, settings.GREY)
-    # replace with map population later if needed; keep simple
 
 
-def draw_bottom_panel(surface, fonts, notifications: list[str], status: str) -> None:
+def draw_bottom_panel(surface, fonts, notifications: list[str], status: str,
+                      note: str = "") -> None:
     panel = pygame.Rect(0, settings.WINDOW_HEIGHT - settings.BOTTOM_PANEL_HEIGHT,
                         settings.WINDOW_WIDTH, settings.BOTTOM_PANEL_HEIGHT)
     pygame.draw.rect(surface, settings.PANEL_BG, panel)
@@ -415,15 +440,24 @@ def draw_bottom_panel(surface, fonts, notifications: list[str], status: str) -> 
     surface.blit(ch, (cx, cy))
     cy += 22
     controls = [
-        "LMB: select / apply",
-        "RMB / Esc: cancel",
-        "1-4: interventions",
-        "R: reset  H: help",
+        "LMB apply | RMB cancel",
+        "1-4 interventions",
+        "F flood | B compare",
+        "D details | R reset",
+        "H help | T storm | A plan",
+        "G terrain | Esc cancel",
     ]
     for c in controls:
         cs = fonts["small"].render(c, True, settings.GREY)
         surface.blit(cs, (cx, cy))
         cy += 14
+
+    if note:
+        ns = _fit_width(
+            fonts["small"].render(note, True, settings.AMBER),
+            settings.WINDOW_WIDTH - 24,
+        )
+        surface.blit(ns, (12, panel.bottom - 19))
 
 
 def draw_help_overlay(surface, fonts) -> None:
@@ -431,53 +465,76 @@ def draw_help_overlay(surface, fonts) -> None:
     overlay.fill((0, 0, 0, 160))
     surface.blit(overlay, (0, 0))
 
-    box = pygame.Rect(260, 120, 760, 520)
+    box = pygame.Rect(110, 60, 1060, 680)
     pygame.draw.rect(surface, settings.PANEL_BG, box, border_radius=10)
     pygame.draw.rect(surface, settings.TEAL, box, 2, border_radius=10)
 
-    y = box.y + 20
     title = fonts["title"].render("Help & Controls", True, settings.TEAL)
-    surface.blit(title, (box.centerx - title.get_width() // 2, y))
-    y += 40
+    surface.blit(title, (box.centerx - title.get_width() // 2, box.y + 16))
 
-    lines = [
-        "Intel Safe Bengaluru - Day 1 Foundation",
-        "",
-        "Objective: Prepare the city for monsoon by placing interventions.",
-        "",
-        "Controls:",
-        "  Left Mouse Button   - Select tile / apply intervention",
-        "  Right Mouse Button   - Cancel intervention selection",
-        "  Keys 1-4             - Select intervention",
-        "  Escape               - Cancel current selection",
-        "  R                    - Reset city (with confirmation)",
-        "  H                    - Toggle this help screen",
-        "",
-        "Interventions:",
-        "  1. Clean Stormwater Drains  (Rs. 2,000) - Drain tiles only",
-        "  2. Build Retention Pond     (Rs. 6,000) - Empty land only",
-        "  3. Raise Road Elevation     (Rs. 4,000) - Road tiles only",
-        "  4. Relocate Residents       (Rs. 8,000) - Residential tiles only",
-        "",
-        "Green highlight = valid placement, Red = invalid.",
-        "No money is deducted for invalid placements.",
-        "",
-        "Press H to close.",
+    columns = [
+        (
+            "CONTROLS",
+            [
+                ("Rainfall: Up/Down +-50 mm, or drag the slider", 0),
+                ("1-4 or a card: choose an intervention", 0),
+                ("Left click map: apply or inspect a tile", 0),
+                ("Right click / Esc: cancel the selection", 0),
+                ("F: show or hide the flood depth overlay", 0),
+                ("B: switch modified city / original city", 0),
+                ("D: open and close impact details", 0),
+                ("A: recommend a plan and export JSON", 0),
+                ("T: cycle historical ERA5 3-hour peaks", 0),
+                ("G: Bellandur terrain preview (experimental)", 0),
+                ("R then Y: reset city, budget and rainfall", 0),
+                ("H: this help    Esc: close this help", 0),
+            ],
+        ),
+        (
+            "WHAT YOU ARE SEEING",
+            [
+                ("AI depth is a CNN estimate of a simulator-generated", 0),
+                ("flood depth. It is not an observation and it is not a", 0),
+                ("real-world forecast.", 1),
+                ("Rainfall is one total depth for a synthetic 3-hour", 0),
+                ("storm on a fictional 15x15 city. 0.45 m marks flooded.", 0),
+                ("T uses ERA5 reanalysis 3-hour windows for a nearby", 0),
+                ("grid point, not gauge observations for this city.", 0),
+                ("Interventions are budgeted game actions. Relocation", 0),
+                ("lowers exposed residents only; tile depth is unchanged.", 0),
+                ("A raised road can push water onto neighbouring tiles;", 0),
+                ("plan reports list those local depth increases.", 0),
+                ("G shows real terrain and OpenStreetMap data at 25 m", 0),
+                ("cells as an offline experiment, not a live forecast.", 0),
+                ("Model: 76,833 parameters, FP32, OpenVINO on CPU.", 0),
+            ],
+        ),
     ]
-    for line in lines:
-        if line == "":
-            y += 8
-            continue
-        colour = settings.WHITE if not line.startswith("  ") else settings.LIGHT_GREY
-        if line.endswith(":") or line in ("Interventions:", "Controls:"):
-            colour = settings.TEAL
-        s = fonts["body"].render(line, True, colour)
-        surface.blit(s, (box.x + 24, y))
-        y += 18
+    top = box.y + 56
+    for index, (header, lines) in enumerate(columns):
+        x = box.x + 24 + index * 520
+        surface.blit(fonts["heading"].render(header, True, settings.TEAL), (x, top))
+        y = top + 26
+        for line, emphasis in lines:
+            colour = settings.WHITE if emphasis else settings.LIGHT_GREY
+            surface.blit(fonts["body"].render(line, True, colour), (x, y))
+            y += 21
 
-    # close hint
+    y = box.bottom - 132
+    pygame.draw.line(surface, settings.PANEL_BORDER, (box.x + 16, y), (box.right - 16, y), 1)
+    y += 10
+    for name, cost, where in (
+        ("Clean Stormwater Drains", "Rs. 2,000", "drain tiles"),
+        ("Build Retention Pond", "Rs. 6,000", "empty land"),
+        ("Raise Road Elevation", "Rs. 4,000", "road tiles"),
+        ("Relocate Residents", "Rs. 8,000", "house tiles: exposure only"),
+    ):
+        line = f"{name}  {cost}  ({where})"
+        surface.blit(fonts["small"].render(line, True, settings.GREY), (box.x + 24, y))
+        y += 16
+
     hint = fonts["small"].render("Press H to close", True, settings.GREY)
-    surface.blit(hint, (box.centerx - hint.get_width() // 2, box.bottom - 24))
+    surface.blit(hint, (box.centerx - hint.get_width() // 2, box.bottom - 18))
 
 
 def draw_reset_confirm(surface, fonts) -> None:

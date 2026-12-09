@@ -1,0 +1,18 @@
+{
+  "tag": "arch20k_baseline_fcn",
+  "arch": "baseline_fcn",
+  "parameters": 77409,
+  "train_rows": 20000,
+  "epochs_run": 25,
+  "best_epoch": 23,
+  "best_val_mae_mm": 21.198824048042297,
+  "duration_seconds": 320.6,
+  "duration_minutes": 5.34,
+  "mean_samples_per_second": 1559.5,
+  "threads": 8,
+  "batch_size": 128,
+  "lr": 0.001,
+  "seed": 1234,
+  "utc": "2026-12-08T16:24:36+00:00",
+  "best_checkpoint": "models\\expanded\\arch20k_baseline_fcn_best.pth"
+}

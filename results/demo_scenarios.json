@@ -1,0 +1,210 @@
+{
+  "backend": "OpenVINO FP32 (4T)",
+  "city_seed": 42,
+  "rainfall_curve": [
+    {
+      "rainfall_mm": 0.0,
+      "flooded_cells": 0,
+      "land_cells": 210,
+      "flooded_roads": 0,
+      "flooded_buildings": 0,
+      "affected_population": 0,
+      "residential_population": 3905,
+      "mean_depth_m": 0.0,
+      "max_depth_m": 0.0,
+      "inference_ms": 0.706
+    },
+    {
+      "rainfall_mm": 6.4,
+      "flooded_cells": 0,
+      "land_cells": 210,
+      "flooded_roads": 0,
+      "flooded_buildings": 0,
+      "affected_population": 0,
+      "residential_population": 3905,
+      "mean_depth_m": 0.0006,
+      "max_depth_m": 0.008,
+      "inference_ms": 0.2955
+    },
+    {
+      "rainfall_mm": 9.7,
+      "flooded_cells": 0,
+      "land_cells": 210,
+      "flooded_roads": 0,
+      "flooded_buildings": 0,
+      "affected_population": 0,
+      "residential_population": 3905,
+      "mean_depth_m": 0.0021,
+      "max_depth_m": 0.0134,
+      "inference_ms": 0.4524
+    },
+    {
+      "rainfall_mm": 100.0,
+      "flooded_cells": 0,
+      "land_cells": 210,
+      "flooded_roads": 0,
+      "flooded_buildings": 0,
+      "affected_population": 0,
+      "residential_population": 3905,
+      "mean_depth_m": 0.0796,
+      "max_depth_m": 0.2167,
+      "inference_ms": 0.2988
+    },
+    {
+      "rainfall_mm": 300.0,
+      "flooded_cells": 0,
+      "land_cells": 210,
+      "flooded_roads": 0,
+      "flooded_buildings": 0,
+      "affected_population": 0,
+      "residential_population": 3905,
+      "mean_depth_m": 0.2522,
+      "max_depth_m": 0.4249,
+      "inference_ms": 0.2514
+    },
+    {
+      "rainfall_mm": 600.0,
+      "flooded_cells": 168,
+      "land_cells": 210,
+      "flooded_roads": 72,
+      "flooded_buildings": 41,
+      "affected_population": 3161,
+      "residential_population": 3905,
+      "mean_depth_m": 0.5101,
+      "max_depth_m": 0.7234,
+      "inference_ms": 0.2193
+    },
+    {
+      "rainfall_mm": 1000.0,
+      "flooded_cells": 206,
+      "land_cells": 210,
+      "flooded_roads": 83,
+      "flooded_buildings": 55,
+      "affected_population": 3905,
+      "residential_population": 3905,
+      "mean_depth_m": 0.855,
+      "max_depth_m": 1.1262,
+      "inference_ms": 0.246
+    }
+  ],
+  "historical": {
+    "sep2022": {
+      "rainfall_mm": 6.4,
+      "window_end_utc": "2022-09-06T14:00:00Z",
+      "flooded_cells": 0,
+      "land_cells": 210,
+      "flooded_roads": 0,
+      "flooded_buildings": 0,
+      "affected_population": 0,
+      "residential_population": 3905,
+      "mean_depth_m": 0.0006,
+      "max_depth_m": 0.008,
+      "inference_ms": 0.35
+    },
+    "oct2024": {
+      "rainfall_mm": 9.7,
+      "window_end_utc": "2024-10-22T14:00:00Z",
+      "flooded_cells": 0,
+      "land_cells": 210,
+      "flooded_roads": 0,
+      "flooded_buildings": 0,
+      "affected_population": 0,
+      "residential_population": 3905,
+      "mean_depth_m": 0.0021,
+      "max_depth_m": 0.0134,
+      "inference_ms": 0.2789
+    }
+  },
+  "intervention": {
+    "actions": [
+      {
+        "x": 1,
+        "y": 0,
+        "action": "clean_drain",
+        "cost": 2000
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "action": "relocate_residents",
+        "cost": 8000
+      }
+    ],
+    "spent": 10000,
+    "model_before": {
+      "flooded_cells": 168,
+      "land_cells": 210,
+      "flooded_roads": 72,
+      "flooded_buildings": 41,
+      "affected_population": 3161,
+      "residential_population": 3905,
+      "mean_depth_m": 0.5101,
+      "max_depth_m": 0.7234,
+      "inference_ms": 0.2165
+    },
+    "model_after": {
+      "flooded_cells": 168,
+      "land_cells": 210,
+      "flooded_roads": 72,
+      "flooded_buildings": 41,
+      "affected_population": 2967,
+      "residential_population": 3711,
+      "mean_depth_m": 0.5102,
+      "max_depth_m": 0.7234,
+      "inference_ms": 0.1864
+    },
+    "simulator_before": {
+      "flooded_land_tiles": 167,
+      "flooded_roads": 73,
+      "flooded_buildings": 40,
+      "households_affected": 791,
+      "population_affected": 3161,
+      "population_protected": 2379,
+      "total_population": 5540,
+      "land_tiles": 210,
+      "dry_land_tiles": 43,
+      "resilience": 0.20476190476190476,
+      "mean_land_depth_m": 0.5104490857142859,
+      "maximum_land_depth_m": 0.722
+    },
+    "simulator_after": {
+      "flooded_land_tiles": 166,
+      "flooded_roads": 73,
+      "flooded_buildings": 39,
+      "households_affected": 682,
+      "population_affected": 2725,
+      "population_protected": 2621,
+      "total_population": 5346,
+      "land_tiles": 210,
+      "dry_land_tiles": 44,
+      "resilience": 0.20952380952380953,
+      "mean_land_depth_m": 0.5104190857142858,
+      "maximum_land_depth_m": 0.722
+    }
+  },
+  "advisor": {
+    "rainfall_mm": 600,
+    "budget": 50000,
+    "plan": [
+      {
+        "action": "raise_road",
+        "x": 4,
+        "y": 3,
+        "cost": 4000,
+        "avoided_exposure": 242,
+        "fewer_flooded": 2,
+        "max_local_increase_mm": 106.64800000000008
+      },
+      {
+        "action": "relocate_residents",
+        "x": 6,
+        "y": 0,
+        "cost": 8000,
+        "avoided_exposure": 194,
+        "fewer_flooded": 0,
+        "max_local_increase_mm": 0.0
+      }
+    ],
+    "total_cost": 12000
+  }
+}

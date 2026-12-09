@@ -17,7 +17,7 @@ The Windows demo runs the existing Intel OpenVINO surrogate, compares player int
 | G Intel deployment | Completed for V1 | Existing CPU benchmark and fresh three-backend equivalence check. V2 optimization conditional on training. |
 | H Recommendations | Partially completed | Two-action greedy search, AI shortlist, numerical verification and audited tradeoffs. No global optimality or unseen-storm efficacy claim. |
 | I Game integration | Partially completed | Existing gameplay, historical presets, geographic preview, budget recommendations and JSON export. Geographic routing remains an offline experiment. |
-| J Quality assurance | Partially completed | 36 focused tests pass. Human display and interaction review pending. |
+| J Quality assurance | Partially completed | 48 focused tests pass in the working tree and in a clean extraction of the submission zip. Human display and interaction review pending. |
 | K Submission | Partially completed | Reproduction, demo, model card, benchmark and Q&A available. Official submission requirements and original guide unverified. |
 
 ## Architecture and model card
@@ -30,7 +30,7 @@ audit_surrogate.py checked all 750 held-out cases. Land MAE 5.872 mm, RMSE 9.369
 
 ## Intel deployment
 
-On the i7-13650HX, the retained benchmark used batch one, eight CPU threads, FP32, 50 warmups and 500 calls per backend. Mean/median/P95 ms were 0.325/0.303/0.513 for PyTorch, 0.150/0.148/0.163 for ONNX Runtime, and 0.236/0.238/0.313 for OpenVINO. The OpenVINO median speedup over PyTorch was 1.27x. Setup and preprocessing are outside these latency figures. See models/benchmark_report.json for versions, throughput and full precision. This session loaded the original weights, ONNX and IR and measured maximum absolute differences of 5.37e-7 m or less against batched PyTorch. No new model training or latency benchmark. Existing results/flood_predictions.png illustrates simulator-label predictions.
+On the i7-13650HX, the retained benchmark used batch one, eight CPU threads, FP32, 50 warmups and 500 calls per backend. A later configuration sweep (`benchmark_openvino.py`, `results/benchmark_v2.json`, `docs/BENCHMARK_RESULTS.md`) measured thread counts 1/2/4/8/14 and both performance hints, and showed four threads to be the fastest batch-1 latency configuration (0.140 ms median versus 0.196 ms at eight threads), with output bit-identical to the eight-thread run. The deployed default is therefore four threads, overridable with FLOODLINE_OV_THREADS. FP16 was generated and rejected as slower, INT8 was not attempted. Mean/median/P95 ms were 0.325/0.303/0.513 for PyTorch, 0.150/0.148/0.163 for ONNX Runtime, and 0.236/0.238/0.313 for OpenVINO. The OpenVINO median speedup over PyTorch was 1.27x. Setup and preprocessing are outside these latency figures. See models/benchmark_report.json for versions, throughput and full precision. This session loaded the original weights, ONNX and IR and measured maximum absolute differences of 5.37e-7 m or less against batched PyTorch. No model was retrained; the only new measurement is the CPU configuration sweep described above. Existing results/flood_predictions.png illustrates simulator-label predictions.
 
 ## Data, geography and independent evidence
 
@@ -55,7 +55,7 @@ At 600 mm, seed 42 and Rs. 50,000, the shortlist proposed a road raise then relo
 
 ## Verification, inventory and reproduction
 
-Baseline command and final command were both .venv\Scripts\python -m pytest tests -q. Baseline 25 passed. Final 36 passed, zero failures. The SDL dummy driver ran the game, loaded the IR, rendered frames, selected historical rain, opened/closed the geographic preview and quit. The focused suite includes synthetic ingestion failures, interval completeness, flat/routed storage, loss accounting, nonnegative depths, slope convergence, geographic shapes, station source hashes, zero budget and rejection of wet V1 input. pip check found no broken requirements. The live inference script ran 0/100/300/600/1000 mm with simulator MAEs 0/3.112/4.917/7.219/11.986 mm. The backend check ran independently over all V1 test indices. Final keyboard/mouse ergonomics and projection/display legibility need human verification.
+Baseline command and final command were both .venv\Scripts\python -m pytest tests -q. Baseline 25 passed, an earlier pass reached 36, and the final suite for this submission reports 48 passed with zero failures (see `docs/FINAL_TEST_REPORT.md`). The SDL dummy driver ran the game, loaded the IR, rendered frames, selected historical rain, opened/closed the geographic preview and quit. The focused suite includes synthetic ingestion failures, interval completeness, flat/routed storage, loss accounting, nonnegative depths, slope convergence, geographic shapes, station source hashes, zero budget and rejection of wet V1 input. pip check found no broken requirements. The live inference script ran 0/100/300/600/1000 mm with simulator MAEs 0/3.112/4.917/7.219/11.986 mm. The backend check ran independently over all V1 test indices. Final keyboard/mouse ergonomics and projection/display legibility need human verification.
 
 | Files | Purpose |
 |---|---|
@@ -79,3 +79,60 @@ Three geospatial dependencies were installed into the existing venv after inspec
 **What would support a forecast?** An event-aligned gauge hyetograph, surveyed outlets and drainage constraints, antecedent conditions, an independent measured flood footprint or depth series, and a second spatial holdout. Start by obtaining timestamped Bellandur-area gauge increments and an outfall inventory. Keep the June holdout sealed.
 
 **Submission action.** Run the demo on the intended display and compare the package against the official guide when available. No competition-compliance determination, external submission or Git push was made.
+
+## Final submission readiness pass | 8 December 2026
+
+This pass did not retrain, export, overwrite or delete any V1 artefact; the
+simulator, dataset, weights, ONNX graph and IR are unchanged.
+
+**Competition guide.** The official Intel Safe Bengaluru guide and the teammate
+implementation guide could not be located in the repository or on the public web.
+`docs/REQUIREMENTS_TRACEABILITY.md` therefore traces only evidenced requirements and
+marks guide-dependent rows (registration, submission format, judging weights,
+required toolkit version) as unverifiable rather than inventing criteria.
+
+**Defects fixed.** Model loading is now guarded: if the IR is missing or OpenVINO
+fails, `SimulatorPredictor` supplies the same `predict()` contract and the panel
+labels itself "Simulator fallback" instead of the app dying at startup. The help
+overlay and both hint bars previously described an early "Day 1" build and omitted
+`T`, `A`, `G`, `F`, `B`, `D`, the slider and the science caveats; they now list every
+control. The relocation label and three hints were measurably clipped (203 px and
+192 px of text in a 178 px area) and are now shortened, with a proportional
+`_fit_width` guard and a regression test. The tile panel displayed an always-zero
+"Water level" field that was not the AI prediction; it now points to the AI panel.
+`reset_city` restores the default 600 mm storm, clears notifications and resets the
+historical index. A stale notification still said "Relocate Vulnerable Residents".
+`pytest.ini` restricts collection to `tests/`, because root `test_*.py` exploration
+scripts include one that shadows `tests/test_interventions.py`.
+
+**Measured Intel tuning.** `benchmark_openvino.py` swept 1/2/4/8/14 threads with the
+LATENCY hint and 8/20 threads with THROUGHPUT on the deployed FP32 IR, plus an FP16
+re-serialisation. Four threads is the fastest batch-1 configuration (median 0.140 ms,
+mean 0.164 ms, P95 0.298 ms, 6,117 inferences/s) against 0.196 ms at eight threads,
+and its output is bit-identical to the eight-thread compile over all 750 samples
+(maximum difference 0.0 m), so nothing reported elsewhere changes. FP16 measured
+0.166 ms with a 1.3e-4 m maximum deviation and was rejected; INT8 was not attempted
+because NNCF is absent and unvalidated quantisation would risk the verified
+deployment. ONNX Runtime remained faster than OpenVINO in the retained 8-thread
+benchmark and that is still stated.
+
+**Demonstration evidence.** `verify_demo_scenarios.py` reproduces every number in
+`docs/DEMO_SCRIPT.md` from the shipped model, and `scenario_tools.export_plan` was
+run to confirm the `A` key path. At 600 mm the model reports 168/210 flooded land
+cells, 72 roads, 3,161 residents and 0.510 m mean land depth. ERA5 presets give
+6.4 mm and 9.7 mm three-hour peaks with zero flooded cells. Draining (1,0) and
+relocating (6,0) costs Rs. 10,000 and removes 194 residents from modelled exposure
+while leaving depth unchanged. The recommendation search returns the same two
+actions with 436 exposure avoided and a 5.449 mm worst local increase, rejecting a
+road raise whose headline benefit matched but whose local increase was 106.648 mm.
+
+**Verification counts.** `.venv\Scripts\python -m pytest tests -q` reports 48 passed
+(36 baseline plus 12 new contract, guard, fallback and UI-fit tests), both in the
+working tree and in a clean extraction of the submission archive. `pip check` is
+clean. A headless run drove `H`, `D`, `F`, `B`, `R`+`Y`, `T` and `G` and exited
+cleanly. Manual display and pointer-ergonomics review is still outstanding.
+
+**Package.** `dist/floodline_ai_submission.zip` (120 files, ≈5.3 MB) is built by
+`make_submission.py` with a per-file SHA-256 manifest, excluding `.venv`, caches,
+`.git`, `dist` and the superseded backups/exploration scripts. `run_demo.bat` launches
+through the existing `.venv`. No commit, push, deploy or upload was performed.

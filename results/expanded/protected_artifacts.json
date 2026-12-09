@@ -1,0 +1,54 @@
+{
+  "data/flood_dataset.npz": {
+    "sha256": "fef9860ce40453f01cb6bd6d0dd12549ae448ef2352126a9ba988471425b37bc",
+    "bytes": 3209996
+  },
+  "data/flood_dataset.json": {
+    "sha256": "a2674032d1778282f61304bcfa81e704b72086e1195177c557c94bb7fc0d33c9",
+    "bytes": 3359878
+  },
+  "models/flood_cnn_best.pth": {
+    "sha256": "24488635adfdec4566d22e877932a31792ee88a7184d588929483af6c1da2c22",
+    "bytes": 311797
+  },
+  "models/flood_cnn.onnx": {
+    "sha256": "d7d100cbd47d67051096be2065917722aed518f52377403408fcbd69b5d2249e",
+    "bytes": 310325
+  },
+  "models/flood_cnn.xml": {
+    "sha256": "b4b1d7db680371f386c94c18a18d31d18f9b62927f15d448f2d791ae503f479d",
+    "bytes": 18480
+  },
+  "models/flood_cnn.bin": {
+    "sha256": "45fdbe7abf88408b809079cdad7a93459d7e722486cc1f0e787f906872611ca3",
+    "bytes": 307360
+  },
+  "simulation/flood_engine.py": {
+    "sha256": "44c63ad106996fc8a5a7cf8ac4ad0de60414dabecc2ad44c8401249760328699",
+    "bytes": 11869
+  },
+  "game/city_map.py": {
+    "sha256": "16191b36e72854c4aaa467eeffb8d0546dacd4ef5011b62740519cc72c1163a7",
+    "bytes": 7474
+  },
+  "game/tile.py": {
+    "sha256": "ffd064496dcd84b47a33abc72a24fb86ec69e31465e629bf7056b945724dbc28",
+    "bytes": 4052
+  },
+  "game/settings.py": {
+    "sha256": "68c0c6c948d31cffdfc8227451402205b52a18de2c750e350ba679b0484b31f1",
+    "bytes": 6467
+  },
+  "game/renderer.py": {
+    "sha256": "2c4337e035c61b39824ff978058b53104bcdb85e892131a3b7df7b9f248162f7",
+    "bytes": 23295
+  },
+  "main.py": {
+    "sha256": "d022f2305eef33670d9b5195c96e8c418a6ba1eaf073ac102220ec871ee71197",
+    "bytes": 31861
+  },
+  "ai/flood_cnn.py": {
+    "sha256": "f13ac05f83d4a3cb52f592d14d14093644967ef21cc7079e14cf24a326e611f9",
+    "bytes": 1208
+  }
+}

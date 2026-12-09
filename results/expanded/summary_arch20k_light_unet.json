@@ -1,0 +1,18 @@
+{
+  "tag": "arch20k_light_unet",
+  "arch": "light_unet",
+  "parameters": 28369,
+  "train_rows": 20000,
+  "epochs_run": 25,
+  "best_epoch": 24,
+  "best_val_mae_mm": 45.53988203406334,
+  "duration_seconds": 156.5,
+  "duration_minutes": 2.61,
+  "mean_samples_per_second": 3195.1,
+  "threads": 8,
+  "batch_size": 128,
+  "lr": 0.001,
+  "seed": 1234,
+  "utc": "2026-12-08T16:27:19+00:00",
+  "best_checkpoint": "models\\expanded\\arch20k_light_unet_best.pth"
+}

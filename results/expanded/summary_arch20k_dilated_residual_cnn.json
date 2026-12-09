@@ -1,0 +1,18 @@
+{
+  "tag": "arch20k_dilated_residual_cnn",
+  "arch": "dilated_residual_cnn",
+  "parameters": 120641,
+  "train_rows": 20000,
+  "epochs_run": 25,
+  "best_epoch": 23,
+  "best_val_mae_mm": 22.9868832975626,
+  "duration_seconds": 714.8,
+  "duration_minutes": 11.91,
+  "mean_samples_per_second": 699.5,
+  "threads": 8,
+  "batch_size": 128,
+  "lr": 0.001,
+  "seed": 1234,
+  "utc": "2026-12-08T16:39:18+00:00",
+  "best_checkpoint": "models\\expanded\\arch20k_dilated_residual_cnn_best.pth"
+}

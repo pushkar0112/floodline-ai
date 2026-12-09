@@ -30,28 +30,28 @@ INTERVENTIONS: list[Intervention] = [
         name=settings.INTERVENTION_NAMES[settings.INTERVENTION_CLEAN_DRAIN],
         cost=settings.INTERVENTION_COSTS[settings.INTERVENTION_CLEAN_DRAIN],
         colour=settings.INTERVENTION_CLEAN,
-        hint="Valid only on drainage tiles.",
+        hint="Drain tiles: clears blockage",
     ),
     Intervention(
         id=settings.INTERVENTION_RETENTION_POND,
         name=settings.INTERVENTION_NAMES[settings.INTERVENTION_RETENTION_POND],
         cost=settings.INTERVENTION_COSTS[settings.INTERVENTION_RETENTION_POND],
         colour=settings.INTERVENTION_POND,
-        hint="Valid only on suitable empty land.",
+        hint="Empty land: absorbs water",
     ),
     Intervention(
         id=settings.INTERVENTION_RAISE_ROAD,
         name=settings.INTERVENTION_NAMES[settings.INTERVENTION_RAISE_ROAD],
         cost=settings.INTERVENTION_COSTS[settings.INTERVENTION_RAISE_ROAD],
         colour=settings.INTERVENTION_RAISE,
-        hint="Valid only on road tiles.",
+        hint="Road: displaces water nearby",
     ),
     Intervention(
         id=settings.INTERVENTION_RELOCATE,
         name=settings.INTERVENTION_NAMES[settings.INTERVENTION_RELOCATE],
         cost=settings.INTERVENTION_COSTS[settings.INTERVENTION_RELOCATE],
         colour=settings.INTERVENTION_RELOCATE_COLOR,
-        hint="Valid only on residential tiles.",
+        hint="Cuts exposure, not depth",
     ),
 ]
 

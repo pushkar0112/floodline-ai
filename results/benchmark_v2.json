@@ -1,0 +1,228 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "available_devices": [
+    "CPU",
+    "GPU.0",
+    "GPU.1"
+  ],
+  "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+  "batch_size": 1,
+  "warmup_runs": 50,
+  "benchmark_runs": 500,
+  "test_samples": 750,
+  "flood_threshold_m": 0.45,
+  "deployed_default": "models/flood_cnn.xml FP32, 4 threads, LATENCY hint (FLOODLINE_OV_THREADS overrides)",
+  "configurations": [
+    {
+      "name": "fp32_t1_latency",
+      "precision": "FP32",
+      "threads": 1,
+      "performance_hint": "LATENCY",
+      "compile_ms": 39.99740001745522,
+      "latency": {
+        "mean_ms": 0.30864780041156337,
+        "median_ms": 0.2914000069722533,
+        "p95_ms": 0.41980002424679697,
+        "min_ms": 0.2552999940235168,
+        "inferences_per_second": 3239.9388515536475
+      },
+      "accuracy": {
+        "mae_m": 0.005872131325304508,
+        "rmse_m": 0.00936891883611679,
+        "max_abs_error_m": 0.08197569847106934,
+        "precision": 0.9901049893152467,
+        "recall": 0.9869871260535333,
+        "f1": 0.9885435992578849,
+        "iou": 0.977346723529142
+      }
+    },
+    {
+      "name": "fp32_t2_latency",
+      "precision": "FP32",
+      "threads": 2,
+      "performance_hint": "LATENCY",
+      "compile_ms": 30.92859999742359,
+      "latency": {
+        "mean_ms": 0.19162320013856515,
+        "median_ms": 0.18689999706111848,
+        "p95_ms": 0.22189997253008187,
+        "min_ms": 0.15720000374130905,
+        "inferences_per_second": 5218.574782577931
+      },
+      "accuracy": {
+        "mae_m": 0.005872131325304508,
+        "rmse_m": 0.00936891883611679,
+        "max_abs_error_m": 0.08197569847106934,
+        "precision": 0.9901049893152467,
+        "recall": 0.9869871260535333,
+        "f1": 0.9885435992578849,
+        "iou": 0.977346723529142
+      }
+    },
+    {
+      "name": "fp32_t4_latency",
+      "precision": "FP32",
+      "threads": 4,
+      "performance_hint": "LATENCY",
+      "compile_ms": 30.282099993200973,
+      "latency": {
+        "mean_ms": 0.16347500018309802,
+        "median_ms": 0.14019999071024358,
+        "p95_ms": 0.298400002066046,
+        "min_ms": 0.1154000055976212,
+        "inferences_per_second": 6117.1432872302385
+      },
+      "accuracy": {
+        "mae_m": 0.005872131325304508,
+        "rmse_m": 0.00936891883611679,
+        "max_abs_error_m": 0.08197569847106934,
+        "precision": 0.9901049893152467,
+        "recall": 0.9869871260535333,
+        "f1": 0.9885435992578849,
+        "iou": 0.977346723529142
+      }
+    },
+    {
+      "name": "fp32_t8_latency",
+      "precision": "FP32",
+      "threads": 8,
+      "performance_hint": "LATENCY",
+      "compile_ms": 31.218099989928305,
+      "latency": {
+        "mean_ms": 0.23699419986223802,
+        "median_ms": 0.1956000050995499,
+        "p95_ms": 0.3994000144302845,
+        "min_ms": 0.1480999926570803,
+        "inferences_per_second": 4219.512547485501
+      },
+      "accuracy": {
+        "mae_m": 0.005872131325304508,
+        "rmse_m": 0.00936891883611679,
+        "max_abs_error_m": 0.08197569847106934,
+        "precision": 0.9901049893152467,
+        "recall": 0.9869871260535333,
+        "f1": 0.9885435992578849,
+        "iou": 0.977346723529142
+      }
+    },
+    {
+      "name": "fp32_t14_latency",
+      "precision": "FP32",
+      "threads": 14,
+      "performance_hint": "LATENCY",
+      "compile_ms": 29.537599999457598,
+      "latency": {
+        "mean_ms": 0.22991940059000626,
+        "median_ms": 0.20089998724870384,
+        "p95_ms": 0.40580000495538116,
+        "min_ms": 0.12959999730810523,
+        "inferences_per_second": 4349.350239405009
+      },
+      "accuracy": {
+        "mae_m": 0.005872131325304508,
+        "rmse_m": 0.00936891883611679,
+        "max_abs_error_m": 0.08197569847106934,
+        "precision": 0.9901049893152467,
+        "recall": 0.9869871260535333,
+        "f1": 0.9885435992578849,
+        "iou": 0.977346723529142
+      }
+    },
+    {
+      "name": "fp32_t8_throughput",
+      "precision": "FP32",
+      "threads": 8,
+      "performance_hint": "THROUGHPUT",
+      "compile_ms": 29.877100023441017,
+      "latency": {
+        "mean_ms": 0.43712099915137514,
+        "median_ms": 0.41290000081062317,
+        "p95_ms": 0.679299992043525,
+        "min_ms": 0.29510000604204834,
+        "inferences_per_second": 2287.696088591936
+      },
+      "accuracy": {
+        "mae_m": 0.005872131325304508,
+        "rmse_m": 0.00936891883611679,
+        "max_abs_error_m": 0.08197569847106934,
+        "precision": 0.9901049893152467,
+        "recall": 0.9869871260535333,
+        "f1": 0.9885435992578849,
+        "iou": 0.977346723529142
+      }
+    },
+    {
+      "name": "fp32_t20_throughput",
+      "precision": "FP32",
+      "threads": 20,
+      "performance_hint": "THROUGHPUT",
+      "compile_ms": 36.996400012867525,
+      "latency": {
+        "mean_ms": 0.49855800037039444,
+        "median_ms": 0.4307999915909022,
+        "p95_ms": 0.8825999975670129,
+        "min_ms": 0.2982000005431473,
+        "inferences_per_second": 2005.7846815356859
+      },
+      "accuracy": {
+        "mae_m": 0.005872131325304508,
+        "rmse_m": 0.00936891883611679,
+        "max_abs_error_m": 0.08197569847106934,
+        "precision": 0.9901049893152467,
+        "recall": 0.9869871260535333,
+        "f1": 0.9885435992578849,
+        "iou": 0.977346723529142
+      }
+    },
+    {
+      "name": "fp16_t8_latency",
+      "precision": "FP16",
+      "threads": 8,
+      "performance_hint": "LATENCY",
+      "compile_ms": null,
+      "latency": {
+        "mean_ms": 0.2077399999834597,
+        "median_ms": 0.166199984960258,
+        "p95_ms": 0.38320000749081373,
+        "min_ms": 0.14130002819001675,
+        "inferences_per_second": 4813.709444881199
+      },
+      "accuracy": {
+        "mae_m": 0.00587124889716506,
+        "rmse_m": 0.009367482736706734,
+        "max_abs_error_m": 0.08195292949676514,
+        "precision": 0.9901052191484914,
+        "recall": 0.9870102806335093,
+        "f1": 0.988555327512436,
+        "iou": 0.9773696519466226
+      },
+      "files": [
+        "models\\v1_fp16\\flood_cnn_fp16.xml",
+        "models\\v1_fp16\\flood_cnn_fp16.bin"
+      ],
+      "size_bytes": 178049,
+      "max_abs_difference_vs_fp32_m": 0.00013256072998046875
+    }
+  ],
+  "fp16_status": "measured",
+  "int8_status": "not attempted: nncf not installed",
+  "fp32_ir_size_bytes": 325840,
+  "stability_repeats": {
+    "threads_4_median_ms_repeats": [
+      0.1351000100839883,
+      0.13089997810311615,
+      0.13490000856108963
+    ],
+    "threads_4_median_ms_best": 0.13089997810311615,
+    "threads_8_median_ms_repeats": [
+      0.17260000458918512,
+      0.17519999528303742,
+      0.17640000442042947
+    ],
+    "threads_8_median_ms_best": 0.17260000458918512
+  },
+  "fastest_configuration": "fp32_t4_latency",
+  "fastest_median_ms": 0.14019999071024358,
+  "default_median_ms": 0.1956000050995499,
+  "speedup_of_fastest_vs_default": 1.3951499148370383
+}

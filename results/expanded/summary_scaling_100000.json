@@ -1,0 +1,18 @@
+{
+  "tag": "scaling_100000",
+  "arch": "baseline_fcn",
+  "parameters": 77409,
+  "train_rows": 70000,
+  "epochs_run": 45,
+  "best_epoch": 44,
+  "best_val_mae_mm": 10.661672800779343,
+  "duration_seconds": 1638.6,
+  "duration_minutes": 27.31,
+  "mean_samples_per_second": 1922.3,
+  "threads": 8,
+  "batch_size": 128,
+  "lr": 0.001,
+  "seed": 1234,
+  "utc": "2026-12-08T17:26:02+00:00",
+  "best_checkpoint": "models\\expanded\\scaling_100000_best.pth"
+}

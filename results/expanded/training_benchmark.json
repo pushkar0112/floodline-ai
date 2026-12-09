@@ -1,0 +1,158 @@
+{
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "torch": "2.15.0+cpu",
+  "mkldnn": true,
+  "interop_threads": 14,
+  "dataloader_samples_per_second": {
+    "64": 887.6,
+    "128": 869.7,
+    "256": 891.1
+  },
+  "configurations": [
+    {
+      "arch": "baseline_fcn",
+      "parameters": 77409,
+      "batch_size": 64,
+      "threads": 4,
+      "samples_per_second": 1463.8,
+      "seconds_per_epoch_70k": 47.8
+    },
+    {
+      "arch": "baseline_fcn",
+      "parameters": 77409,
+      "batch_size": 64,
+      "threads": 8,
+      "samples_per_second": 1907.5,
+      "seconds_per_epoch_70k": 36.7
+    },
+    {
+      "arch": "baseline_fcn",
+      "parameters": 77409,
+      "batch_size": 64,
+      "threads": 14,
+      "samples_per_second": 1371.6,
+      "seconds_per_epoch_70k": 51.0
+    },
+    {
+      "arch": "baseline_fcn",
+      "parameters": 77409,
+      "batch_size": 128,
+      "threads": 4,
+      "samples_per_second": 1278.2,
+      "seconds_per_epoch_70k": 54.8
+    },
+    {
+      "arch": "baseline_fcn",
+      "parameters": 77409,
+      "batch_size": 128,
+      "threads": 8,
+      "samples_per_second": 2154.7,
+      "seconds_per_epoch_70k": 32.5
+    },
+    {
+      "arch": "baseline_fcn",
+      "parameters": 77409,
+      "batch_size": 128,
+      "threads": 14,
+      "samples_per_second": 1810.8,
+      "seconds_per_epoch_70k": 38.7
+    },
+    {
+      "arch": "dilated_residual_cnn",
+      "parameters": 120641,
+      "batch_size": 64,
+      "threads": 4,
+      "samples_per_second": 546.1,
+      "seconds_per_epoch_70k": 128.2
+    },
+    {
+      "arch": "dilated_residual_cnn",
+      "parameters": 120641,
+      "batch_size": 64,
+      "threads": 8,
+      "samples_per_second": 740.4,
+      "seconds_per_epoch_70k": 94.5
+    },
+    {
+      "arch": "dilated_residual_cnn",
+      "parameters": 120641,
+      "batch_size": 64,
+      "threads": 14,
+      "samples_per_second": 665.0,
+      "seconds_per_epoch_70k": 105.3
+    },
+    {
+      "arch": "dilated_residual_cnn",
+      "parameters": 120641,
+      "batch_size": 128,
+      "threads": 4,
+      "samples_per_second": 511.0,
+      "seconds_per_epoch_70k": 137.0
+    },
+    {
+      "arch": "dilated_residual_cnn",
+      "parameters": 120641,
+      "batch_size": 128,
+      "threads": 8,
+      "samples_per_second": 753.5,
+      "seconds_per_epoch_70k": 92.9
+    },
+    {
+      "arch": "dilated_residual_cnn",
+      "parameters": 120641,
+      "batch_size": 128,
+      "threads": 14,
+      "samples_per_second": 720.9,
+      "seconds_per_epoch_70k": 97.1
+    },
+    {
+      "arch": "light_unet",
+      "parameters": 28369,
+      "batch_size": 64,
+      "threads": 4,
+      "samples_per_second": 3027.3,
+      "seconds_per_epoch_70k": 23.1
+    },
+    {
+      "arch": "light_unet",
+      "parameters": 28369,
+      "batch_size": 64,
+      "threads": 8,
+      "samples_per_second": 3390.0,
+      "seconds_per_epoch_70k": 20.6
+    },
+    {
+      "arch": "light_unet",
+      "parameters": 28369,
+      "batch_size": 64,
+      "threads": 14,
+      "samples_per_second": 1581.6,
+      "seconds_per_epoch_70k": 44.3
+    },
+    {
+      "arch": "light_unet",
+      "parameters": 28369,
+      "batch_size": 128,
+      "threads": 4,
+      "samples_per_second": 3560.6,
+      "seconds_per_epoch_70k": 19.7
+    },
+    {
+      "arch": "light_unet",
+      "parameters": 28369,
+      "batch_size": 128,
+      "threads": 8,
+      "samples_per_second": 3719.2,
+      "seconds_per_epoch_70k": 18.8
+    },
+    {
+      "arch": "light_unet",
+      "parameters": 28369,
+      "batch_size": 128,
+      "threads": 14,
+      "samples_per_second": 2689.5,
+      "seconds_per_epoch_70k": 26.0
+    }
+  ],
+  "generated_utc": "2026-12-08T16:16:40Z"
+}

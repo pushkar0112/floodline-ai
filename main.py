@@ -13,7 +13,7 @@ from typing import Optional, Tuple
 
 import pygame
 
-from ai.flood_predictor import FloodPredictor
+from ai.flood_predictor import FloodPredictor, SimulatorPredictor
 
 from game import settings
 from game.city_map import CityMap
@@ -51,8 +51,25 @@ def run_game() -> None:
     tick = 0
     running = True
 
+    # Bottom-panel notifications queue (declared early so startup warnings can use it).
+    notifications: list[str] = []
+
+    def add_notification(msg: str) -> None:
+        notifications.append(msg)
+        if len(notifications) > 15:
+            notifications.pop(0)
+
     # AI state: predictions never mutate the dry city used by the encoder.
-    predictor = FloodPredictor()
+    try:
+        predictor = FloodPredictor()
+        ai_backend = predictor.backend_name
+    except Exception as exc:  # missing IR file, unavailable runtime, driver error
+        predictor = SimulatorPredictor()
+        ai_backend = predictor.backend_name
+        add_notification(
+            f"OpenVINO unavailable ({type(exc).__name__}): simulator fallback active."
+        )
+        print(f"FLOODLINE AI: OpenVINO unavailable ({exc}); simulator fallback active")
     baseline_city = CityMap(seed=42)
     rainfall_source = "Game scenario"
     historical_index = 0
@@ -94,18 +111,12 @@ def run_game() -> None:
     help_visible = False
     reset_confirm = False
 
-    # Bottom-panel notifications queue
-    notifications: list[str] = []
-
-    def add_notification(msg: str) -> None:
-        notifications.append(msg)
-        if len(notifications) > 15:
-            notifications.pop(0)
-
     def reset_city() -> None:
         nonlocal city_map, budget, selected_intervention, selected_tile
         nonlocal preview_intervention, valid_preview, prediction_dirty, show_baseline
+        nonlocal rainfall_mm, rainfall_source, historical_index, baseline_dirty
         prediction_dirty = True
+        baseline_dirty = True
         show_baseline = False
         city_map = CityMap(seed=42)
         budget = Budget()
@@ -113,7 +124,14 @@ def run_game() -> None:
         selected_tile = None
         preview_intervention = None
         valid_preview = None
-        add_notification("City reset. Budget returned to Rs. 50,000.")
+        rainfall_mm = 600
+        rainfall_source = "Game scenario"
+        historical_index = 0
+        notifications.clear()
+        pygame.display.set_caption(
+            f"{settings.TITLE} | {rainfall_source} | T historical storm | A advise/export | G terrain"
+        )
+        add_notification("Reset: Rs. 50,000, 600 mm, original city restored.")
 
     def invalidate_preview() -> None:
         nonlocal preview_intervention, valid_preview
@@ -155,7 +173,7 @@ def run_game() -> None:
                 surf = pygame.transform.smoothscale(surf, (ai_panel.width - 16, surf.get_height()))
             screen.blit(surf, (ai_panel.x + 8, ai_panel.y + offset))
         text("FLOODLINE AI", 12, (125, 210, 255), ui_font)
-        text("Intel OpenVINO", 34, (130, 220, 180))
+        text(ai_backend, 34, (130, 220, 180))
         text(f"Rain: {rainfall_mm} mm / 3h", 65)
         pygame.draw.rect(screen, (48, 75, 100), rain_track, border_radius=5)
         fill = rain_track.copy()
@@ -190,7 +208,9 @@ def run_game() -> None:
             screen.blit(small_font.render(label, True, (225, 240, 255)), (ai_panel.x + 25, y))
         if selected_tile is not None and ai_panel.height >= 565:
             x, y = selected_tile
-            text(f"AI tile: {displayed_prediction['final_depth_grid_m'][y][x]:.3f} m", 545)
+            text("Sim-trained depth", 532, (240, 190, 120))
+            text("not a real forecast", 552, (240, 190, 120))
+            text(f"AI tile: {displayed_prediction['final_depth_grid_m'][y][x]:.3f} m", 578)
 
     def build_flood_surface(result):
         width = settings.GRID_PIXEL_WIDTH
@@ -214,7 +234,8 @@ def run_game() -> None:
         after = current_prediction["summary"]
         lines = [
             "FLOODLINE AI | Intel OpenVINO",
-            f"Rainfall: {rainfall_mm} mm over 3 hours | Threshold: 0.45 m",
+            f"Rainfall: {rainfall_mm} mm / 3 h synthetic storm | Threshold: 0.45 m",
+            f"Forcing: {rainfall_source}",
             "Same storm: original city -> modified city",
             f"Flooded land cells: {before['flooded_cells']} -> {after['flooded_cells']}",
             f"Flooded roads: {before['flooded_roads']} -> {after['flooded_roads']}",
@@ -381,7 +402,7 @@ def run_game() -> None:
                     selected_tile = None
                     preview_intervention = settings.INTERVENTION_RELOCATE
                     valid_preview = None
-                    add_notification("Selected: Relocate Vulnerable Residents.")
+                    add_notification(f"Selected: {get_intervention(settings.INTERVENTION_RELOCATE).name}.")
 
             elif event.type == pygame.MOUSEBUTTONUP:
                 if event.button == 1:
@@ -610,6 +631,7 @@ def run_game() -> None:
             fonts,
             notifications,
             status,
+            note="CNN depth = simulator-trained estimate. Not a real-world forecast.",
         )
 
         draw_ai_panel()
@@ -634,6 +656,7 @@ def run_game() -> None:
             screen.fill((18, 28, 38))
             screen.blit(geographic_preview, geographic_preview.get_rect(center=screen.get_rect().center))
             screen.blit(ui_font.render("Bellandur | 25 m cells | Mapzen terrain + OpenStreetMap contributors | G to return", True, (255,255,255)), (20, 20))
+            screen.blit(ui_font.render("Offline terrain preview only. Not a live flood forecast.", True, (240, 190, 120)), (20, 48))
 
         pygame.display.flip()
         clock.tick(settings.FPS_TARGET)

@@ -125,7 +125,7 @@ INTERVENTION_NAMES: Final[dict[str, str]] = {
     INTERVENTION_CLEAN_DRAIN: "Clean Stormwater Drains",
     INTERVENTION_RETENTION_POND: "Build Retention Pond",
     INTERVENTION_RAISE_ROAD: "Raise Road Elevation",
-    INTERVENTION_RELOCATE: "Relocate Vulnerable Residents",
+    INTERVENTION_RELOCATE: "Relocate Residents",
 }
 
 # Intervention costs (fictional gameplay-balancing values)
