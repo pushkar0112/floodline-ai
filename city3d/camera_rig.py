@@ -44,6 +44,22 @@ class OrbitCamera:
         self._target.x = max(-limit, min(limit, self._target.x))
         self._target.y = max(-limit, min(limit, self._target.y))
 
+    PRESETS = {
+        "overview": ((0.0, 0.0, 1.4), 42.0, -40.0, 36.0),
+        "street": ((0.0, 0.0, 0.6), 16.0, -20.0, 18.0),
+        "close": ((0.0, 0.0, 0.6), 22.0, -60.0, 28.0),
+    }
+
+    def preset(self, name: str) -> None:
+        if name not in self.PRESETS:
+            return
+        target, distance, yaw, pitch = self.PRESETS[name]
+        self.home = (Vec3(*target), distance, yaw, pitch)
+        self._target = Vec3(*target)
+        self._dist_target = distance
+        self._yaw_target = yaw
+        self._pitch_target = pitch
+
     def reset(self) -> None:
         target, distance, yaw, pitch = self.home
         self._target = Vec3(target)

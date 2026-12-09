@@ -262,6 +262,63 @@ class Hud:
                   "Depths are simulator-trained estimates,\nnot real-world forecasts.",
                   0.017, theme.TEXT_MUTED)
 
+        # ---------------- model / quality / camera / demo controls ---------------- #
+        z = -0.460
+        self.text("model_head", L0 + 0.03, z, "MODEL", 0.018, theme.TEXT_DIM, bold=True)
+        z -= 0.030
+        btn_w = (L1 - L0 - 0.08) / 2 - 0.004
+        self.button("model_expanded", L0 + 0.04, L0 + 0.04 + btn_w, z - 0.040, z + 0.002,
+                    "Expanded", lambda _=None: self.app.on_model_switch("expanded"),
+                    accent=theme.ACCENT, label_scale=0.017, label_align="center",
+                    label_fit=btn_w - 0.02)
+        self.button("model_v1", L0 + 0.04 + btn_w + 0.008, L1 - 0.04, z - 0.040, z + 0.002,
+                    "V1 Classic", lambda _=None: self.app.on_model_switch("v1"),
+                    accent=theme.CYAN, label_scale=0.017, label_align="center",
+                    label_fit=btn_w - 0.02)
+        z -= 0.052
+
+        self.text("quality_head", L0 + 0.03, z, "QUALITY", 0.018, theme.TEXT_DIM, bold=True)
+        z -= 0.030
+        qnames = ("low", "medium", "high")
+        qw = (L1 - L0 - 0.08 - 2 * 0.006) / 3
+        for i, qn in enumerate(qnames):
+            x0 = L0 + 0.04 + i * (qw + 0.006)
+            self.button(f"quality_{qn}", x0, x0 + qw, z - 0.040, z + 0.002, qn.capitalize(),
+                        lambda _=None, q=qn: self.app.on_quality(q),
+                        accent=theme.VIOLET, label_scale=0.017, label_align="center",
+                        label_fit=qw - 0.02)
+        z -= 0.052
+
+        self.text("camera_head", L0 + 0.03, z, "CAMERA", 0.018, theme.TEXT_DIM, bold=True)
+        z -= 0.030
+        self.button("cam_overview", L0 + 0.04, L0 + 0.04 + btn_w, z - 0.040, z + 0.002,
+                    "Overview", lambda _=None: self.app.on_camera_preset("overview"),
+                    accent=theme.AMBER, label_scale=0.017, label_align="center",
+                    label_fit=btn_w - 0.02)
+        self.button("cam_street", L0 + 0.04 + btn_w + 0.008, L1 - 0.04, z - 0.040, z + 0.002,
+                    "Street", lambda _=None: self.app.on_camera_preset("street"),
+                    accent=theme.AMBER, label_scale=0.017, label_align="center",
+                    label_fit=btn_w - 0.02)
+        z -= 0.052
+
+        self.text("demo_head", L0 + 0.03, z, "DEMO", 0.018, theme.TEXT_DIM, bold=True)
+        z -= 0.030
+        dw = (L1 - L0 - 0.08 - 2 * 0.006) / 3
+        self.button("demo_start", L0 + 0.04, L0 + 0.04 + dw, z - 0.040, z + 0.002,
+                    "Start", lambda _=None: self.app.on_demo_start(),
+                    accent=theme.GREEN, label_scale=0.017, label_align="center",
+                    label_fit=dw - 0.02)
+        self.button("demo_pause", L0 + 0.04 + dw + 0.006, L0 + 0.04 + 2 * dw + 0.006,
+                    z - 0.040, z + 0.002, "Pause",
+                    lambda _=None: self.app.on_demo_pause(),
+                    accent=theme.GREEN, label_scale=0.017, label_align="center",
+                    label_fit=dw - 0.02)
+        self.button("demo_restart", L0 + 0.04 + 2 * dw + 0.012, L1 - 0.04,
+                    z - 0.040, z + 0.002, "Restart",
+                    lambda _=None: self.app.on_demo_restart(),
+                    accent=theme.GREEN, label_scale=0.017, label_align="center",
+                    label_fit=dw - 0.02)
+
         # ---------------- right panel ---------------- #
         self.text("sit_head", R0 + 0.03, 0.912, "SITUATION", 0.023, theme.TEXT_DIM,
                   bold=True)
@@ -284,6 +341,8 @@ class Hud:
             ("latency", "AI inference", "- ms"),
             ("fps", "Render FPS", "-"),
             ("frametime", "Frame time", "- ms"),
+            ("model", "Model", "-"),
+            ("device", "Device", "-"),
             ("backend", "Backend", "-"),
             ("gpu", "GPU", "-"),
             ("hardware", "Threads / res", "-"),
@@ -382,6 +441,8 @@ class Hud:
         self.set_fit("v_latency", f"{s['latency_ms']:.2f} ms", RIGHT_VALUE)
         self.set("v_fps", f"{app.fps:.0f}")
         self.set_fit("v_frametime", f"{1000.0 / max(1e-3, app.fps):.1f} ms", RIGHT_VALUE)
+        self.set_fit("v_model", s["model"], RIGHT_VALUE)
+        self.set_fit("v_device", s["device"], RIGHT_VALUE)
         self.set_fit("v_backend", s["backend"], RIGHT_VALUE)
         self.set_fit("v_gpu", app.gpu_short, RIGHT_VALUE)
         self.set_fit("v_hardware", f"{app.threads}T / {app.resolution}", RIGHT_VALUE)

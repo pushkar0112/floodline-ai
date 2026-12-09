@@ -64,6 +64,17 @@ def parse_args(argv=None):
     parser.add_argument("--advise", action="store_true",
                         help="run the AI advisor at start-up")
     parser.add_argument("--tag", default="run", help="suffix for the performance log")
+    parser.add_argument("--model", choices=("expanded", "v1"), default="expanded",
+                        help="flood model to use")
+    parser.add_argument("--terrain", type=int, default=2, help="expanded terrain family id")
+    parser.add_argument("--city-family", type=int, default=12, dest="city_family",
+                        help="expanded city layout id")
+    parser.add_argument("--quality", choices=("low", "medium", "high"), default="medium",
+                        help="render quality")
+    parser.add_argument("--bellandur", action="store_true", help="Bellandur real-data mode")
+    parser.add_argument("--demo", action="store_true", help="run the cinematic demo")
+    parser.add_argument("--camera", choices=("overview", "street"), default="overview",
+                        help="starting camera preset")
     return parser.parse_args(argv)
 
 
@@ -107,7 +118,14 @@ def build_app(opts):
             self.sky = build_horizon(render)
 
             # ---------------- state ---------------- #
-            self.controller = ScenarioController(rainfall=opts.rain)
+            self.controller = ScenarioController(
+                rainfall=opts.rain, model=opts.model,
+                terrain_id=opts.terrain, city_id=opts.city_family,
+                bellandur=opts.bellandur)
+            self.quality = opts.quality
+            self.bellandur = opts.bellandur
+            self.demo_mode = opts.demo
+            self.camera_preset_name = opts.camera
             self.gpu_name = self.win.getGsg().getDriverRenderer() or "Intel GPU"
             self.gpu_short = ("Intel RaptorLake-S iGPU" if "RaptorLake" in self.gpu_name
                               else self.gpu_name[:24])
@@ -127,6 +145,8 @@ def build_app(opts):
 
             self.camera = OrbitCamera(self.cam, target=(0.0, 0.0, 1.4),
                                       distance=42.0, yaw=-40.0, pitch=36.0)
+            if self.camera_preset_name and self.camera_preset_name != "overview":
+                self.camera.preset(self.camera_preset_name)
 
             self.tool = None
             self.selected = None
@@ -151,6 +171,12 @@ def build_app(opts):
             self.pressed_ui = False
             self.dragging = None
             self.last_mouse = (0.0, 0.0)
+            self.demo_active = bool(opts.demo)
+            self.demo_paused = False
+            self.demo_step = 0
+            self.demo_timer = 0.0
+            self.demo_step_seconds = 4.0
+            self.demo_total_steps = 9
 
             self.build_world()
             if opts.screenshot:
@@ -159,6 +185,10 @@ def build_app(opts):
             self.hud = Hud(self, self)
             self.toast = Label(self.aspect2d, 0.0, -0.885, "", 0.024, theme.CYAN,
                                align="center")
+            if opts.demo:
+                self.demo_active = True
+                self._demo_apply(0)
+
             self.toast.node.setBin("fixed", 40)
             self.hud.state()
 
@@ -214,6 +244,11 @@ def build_app(opts):
             self.accept("a", self.on_advise)
             self.accept("c", self.on_compare)
             self.accept("h", self.on_home)
+            self.accept("d", self.on_demo_start)
+            self.accept("p", self.on_demo_pause)
+            self.accept("q", self.on_quality_cycle)
+            self.accept("m", self.on_model_cycle)
+            self.accept("v", self.on_camera_cycle)
             self.accept("arrow_left", self.on_arrow, [-1, 0])
             self.accept("arrow_right", self.on_arrow, [1, 0])
             self.accept("arrow_up", self.on_arrow, [0, 1])
@@ -315,6 +350,98 @@ def build_app(opts):
 
         def on_home(self) -> None:
             self.camera.reset()
+
+        def on_model_switch(self, kind: str) -> None:
+            msg = self.controller.set_model(kind)
+            self.stats = self.controller.stats()
+            self.wet = self.controller.rainfall > 20
+            self.build_world()
+            self.hud.state()
+            self.toast_show(msg, 3.0)
+
+        def on_quality(self, level: str) -> None:
+            self.quality = level
+            self.toast_show(f"Quality: {level}", 2.0)
+
+        def on_camera_preset(self, name: str) -> None:
+            self.camera.preset(name)
+            self.camera_preset_name = name
+            self.toast_show(f"Camera: {name}", 2.0)
+
+        def on_quality_cycle(self) -> None:
+            order = ("low", "medium", "high")
+            idx = order.index(self.quality) if self.quality in order else 1
+            self.on_quality(order[(idx + 1) % len(order)])
+
+        def on_model_cycle(self) -> None:
+            if self.bellandur:
+                return
+            order = ("expanded", "v1")
+            idx = order.index(self.controller.model_kind) if self.controller.model_kind in order else 0
+            self.on_model_switch(order[(idx + 1) % len(order)])
+
+        def on_camera_cycle(self) -> None:
+            order = ("overview", "street", "close")
+            idx = order.index(getattr(self, "camera_preset_name", "overview"))
+            name = order[(idx + 1) % len(order)]
+            self.on_camera_preset(name)
+
+        def on_demo_start(self) -> None:
+            self.demo_active = True
+            self.demo_paused = False
+            self.demo_step = 0
+            self.demo_timer = 0.0
+            self._demo_apply(0)
+            self.toast_show("Cinematic demo started", 3.0)
+
+        def on_demo_pause(self) -> None:
+            self.demo_paused = not self.demo_paused
+            self.toast_show("Demo paused" if self.demo_paused else "Demo resumed", 2.0)
+
+        def on_demo_restart(self) -> None:
+            self.on_reset()
+            self.on_demo_start()
+
+        def _demo_apply(self, step: int) -> None:
+            # 9-step cinematic sequence using real outputs
+            if step == 0:
+                self.set_rainfall(0.0)
+                self.camera.preset("overview")
+            elif step == 1:
+                self.set_rainfall(300.0)
+            elif step == 2:
+                self.set_rainfall(600.0)
+            elif step == 3:
+                self.set_rainfall(900.0)
+            elif step == 4:
+                # apply a retention pond on a suitable empty tile
+                tile = None
+                for row in self.controller.city.tiles:
+                    for c in row:
+                        if c.tile_type in ("empty", "park") and c.intervention is None:
+                            tile = c
+                            break
+                    if tile:
+                        break
+                if tile is not None:
+                    self.tool = None
+                    self.controller.apply_intervention(tile.x, tile.y,
+                                                      settings.INTERVENTION_RETENTION_POND)
+                    self.build_world()
+                    self.stats = self.controller.stats()
+            elif step == 5:
+                self.controller.view_baseline = True
+                self.final_depth = self.controller.depth_grid()
+                self.toast_show("Viewing original city", 2.0)
+            elif step == 6:
+                self.controller.view_baseline = False
+                self.final_depth = self.controller.depth_grid()
+                self.toast_show("Viewing modified city", 2.0)
+            elif step == 7:
+                self.on_replay()
+            elif step == 8:
+                self.camera.preset("street")
+            self.hud.state()
 
         def on_arrow(self, dx: int, dy: int) -> None:
             self.camera.rotate_keys(dx * 8.0, dy * 6.0)
@@ -513,6 +640,17 @@ def build_app(opts):
                 self.replay_label = ("AI PREDICTION REVEAL" if self.reveal < 1.0
                                      else "AI PREDICTION")
 
+            if self.demo_active and not self.demo_paused:
+                self.demo_timer += dt
+                if self.demo_timer >= self.demo_step_seconds:
+                    self.demo_timer = 0.0
+                    self.demo_step += 1
+                    if self.demo_step >= self.demo_total_steps:
+                        self.demo_active = False
+                        self.toast_show("Demo finished", 3.0)
+                    else:
+                        self._demo_apply(self.demo_step)
+
             self.water_timer += dt
             if self.water_timer >= 0.075:
                 self.water_timer = 0.0
@@ -604,10 +742,14 @@ def theme_smooth(t: float) -> float:
 
 def main(argv=None) -> None:
     opts = parse_args(argv)
+    multisamples = {"low": 0, "medium": 2, "high": 4}.get(opts.quality, 2)
+    if multisamples:
+        loadPrcFileData("", "framebuffer-multisample 1")
+        loadPrcFileData("", f"multisamples {multisamples}")
+    else:
+        loadPrcFileData("", "framebuffer-multisample 0")
     loadPrcFileData("", "win-size 1600 900")
     loadPrcFileData("", "window-title FLOODLINE AI 3D Command Centre")
-    loadPrcFileData("", "framebuffer-multisample 1")
-    loadPrcFileData("", "multisamples 4")
     loadPrcFileData("", "textures-power-2 none")
     loadPrcFileData("", "sync-video 1")
     loadPrcFileData("", "show-frame-rate-meter 0")

@@ -50,3 +50,7 @@ Testing: 48 passed, `pip check` clean, headless run exercised H/D/F/B/R+Y/T/G, t
 Submission package: `dist/floodline_ai_submission.zip`, 120 files, ≈5.3 MB, built by `make_submission.py`, with a per-file SHA-256 manifest. `run_demo.bat` launches through the existing `.venv`. No commit, push, deploy or upload was performed.
 
 Remaining: human display pass on the venue monitor; obtain the official guide; decide on deleting the superseded root scripts; legal review of ODbL share-alike before public release.
+
+## 3D command centre integration, 9 December 2026
+
+Expanded 12-channel model integrated into the Panda3D app with dual-model selection (expanded -> V1 -> simulator fallback). New args: --model, --terrain, --city-family, --quality, --bellandur, --demo, --camera. HUD gained model/quality/camera/demo controls and model/device rows. Camera presets: overview, street, close. Bellandur real-data mode renders OSM/terrarium-derived tiles with estimated heights and runs no flood model. Cinematic 9-step demo drives real predictions. Regression: 56 tests passed. Screenshots: dry, flooded, expanded, V1, Bellandur, demo. Windowed launch verified. FPS >300 at 1600x900 offscreen.

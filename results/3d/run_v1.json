@@ -1,0 +1,19 @@
+{
+  "app": "FLOODLINE AI 3D (Panda3D)",
+  "timestamp": "2026-12-09T12:13:32Z",
+  "panda3d": "1.10.16",
+  "resolution": "1600\u00d7900",
+  "gpu_renderer": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+  "gpu_vendor": "Intel",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "model_backend": "OpenVINO FP32 (4T)",
+  "model_latency_ms": 0.48749998677521944,
+  "rainfall_mm": 600.0,
+  "frames_measured": 32,
+  "mean_fps": 310.57,
+  "p95_frame_ms": 4.11,
+  "screenshot": "D:\\Hackathon\\Intel\\intel-safe-bengaluru\\results\\3d\\screenshot_v1.png",
+  "offline": true,
+  "flooded_cells": 168,
+  "max_depth_m": 0.7233515977859497
+}
