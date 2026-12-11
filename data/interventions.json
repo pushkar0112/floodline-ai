@@ -1,0 +1,58 @@
+{
+  "interventions": [
+    {
+      "id": "clean_drains",
+      "name": "Clean Drains",
+      "shortcut": "1",
+      "cost_lakhs": 8,
+      "valid_tile_types": ["drainage"],
+      "target_label": "Target: Clogged Drainage tile",
+      "description": "Clear silt and solid waste to restore stormwater runoff capacity.",
+      "effects": {
+        "drainage_capacity_set": 0.92,
+        "demo_risk_reduction": 0.24
+      }
+    },
+    {
+      "id": "build_retention_pond",
+      "name": "Build Retention Pond",
+      "shortcut": "2",
+      "cost_lakhs": 18,
+      "valid_tile_types": ["empty", "park"],
+      "target_label": "Target: Empty Plot or Park",
+      "description": "Construct a sunken detention basin that absorbs peak monsoon surge.",
+      "effects": {
+        "drainage_capacity_set": 0.96,
+        "demo_risk_reduction": 0.34,
+        "neighbor_risk_reduction": 0.14
+      }
+    },
+    {
+      "id": "raise_road",
+      "name": "Raise Road",
+      "shortcut": "3",
+      "cost_lakhs": 12,
+      "valid_tile_types": ["road"],
+      "target_label": "Target: Urban Road tile",
+      "description": "Elevate roadbed by +0.9m to keep emergency transport corridors open.",
+      "effects": {
+        "elevation_boost_m": 0.9,
+        "drainage_capacity_boost": 0.15,
+        "demo_risk_reduction": 0.22
+      }
+    },
+    {
+      "id": "relocate_residents",
+      "name": "Relocate Residents",
+      "shortcut": "4",
+      "cost_lakhs": 15,
+      "valid_tile_types": ["residential"],
+      "target_label": "Target: Occupied Residential tile",
+      "description": "Move families to storm shelters before water enters low-lying homes.",
+      "effects": {
+        "evacuation_protection": 1.0,
+        "demo_risk_reduction": 0.18
+      }
+    }
+  ]
+}

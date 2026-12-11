@@ -1,0 +1,76 @@
+{
+  "city_name": "Navapur",
+  "grid_size": 15,
+  "initial_budget_lakhs": 120,
+  "preparation_seconds": 180,
+  "forecast": {
+    "weather": "Pre-Monsoon Squall Watch",
+    "rainfall_mm": 145.0,
+    "alert_level": "ORANGE"
+  },
+  "districts": [
+    {
+      "id": "NORTH",
+      "name": "NORTH DISTRICT",
+      "subtitle": "Headwaters & Old Town",
+      "row_start": 0,
+      "row_end": 4,
+      "base_elevation_m": 6.2,
+      "description": "Hilly residential quarters feeding rainwater runoff toward Central and South districts."
+    },
+    {
+      "id": "CENTRAL",
+      "name": "CENTRAL DISTRICT",
+      "subtitle": "Civic & Transit Spine",
+      "row_start": 5,
+      "row_end": 9,
+      "base_elevation_m": 3.8,
+      "description": "Dense commercial arteries, hospitals, and trunk drains under heavy peak load."
+    },
+    {
+      "id": "SOUTH",
+      "name": "SOUTH DISTRICT",
+      "subtitle": "Coastal Basin & Estuary",
+      "row_start": 10,
+      "row_end": 14,
+      "base_elevation_m": 1.7,
+      "description": "Low-lying basin along the main water channel with high flood exposure."
+    }
+  ],
+  "tile_legend": {
+    "residential": "Residential",
+    "road": "Road",
+    "park": "Park / Green",
+    "drainage": "Drainage",
+    "empty": "Empty Plot",
+    "water": "Water Channel"
+  },
+  "grid_layout": [
+    ["R", "R", "D", "R", "S", "S", "W", "W", "D", "P", "R", "R", "E", "R", "R"],
+    ["R", "H", "H", "R", "H", "D", "W", "P", "H", "H", "R", "H", "H", "E", "R"],
+    ["D", "H", "P", "R", "H", "H", "W", "D", "H", "E", "R", "P", "H", "H", "D"],
+    ["R", "R", "R", "R", "R", "R", "W", "R", "R", "R", "R", "R", "R", "R", "R"],
+    ["E", "H", "D", "P", "H", "E", "W", "W", "D", "H", "P", "E", "H", "D", "H"],
+
+    ["R", "H", "H", "D", "H", "E", "P", "W", "W", "H", "R", "H", "D", "H", "E"],
+    ["R", "R", "R", "R", "R", "R", "R", "W", "R", "R", "R", "R", "R", "R", "R"],
+    ["D", "H", "E", "R", "P", "H", "D", "W", "D", "H", "R", "E", "H", "P", "D"],
+    ["H", "H", "P", "R", "H", "H", "E", "W", "H", "H", "R", "D", "H", "H", "E"],
+    ["R", "D", "R", "R", "R", "D", "R", "W", "W", "R", "R", "R", "P", "R", "R"],
+
+    ["H", "H", "E", "D", "H", "P", "H", "D", "W", "W", "E", "H", "H", "D", "H"],
+    ["R", "R", "R", "R", "R", "R", "R", "R", "W", "R", "R", "R", "R", "R", "R"],
+    ["D", "H", "H", "E", "H", "H", "D", "P", "W", "D", "H", "E", "H", "H", "D"],
+    ["E", "H", "P", "D", "H", "E", "H", "H", "W", "W", "H", "H", "P", "E", "H"],
+    ["P", "D", "H", "H", "E", "D", "P", "W", "W", "W", "D", "H", "E", "D", "P"]
+  ],
+  "tile_codes": {
+    "H": "residential",
+    "R": "road",
+    "S": "road",
+    "P": "park",
+    "D": "drainage",
+    "E": "empty",
+    "W": "water"
+  }
+}

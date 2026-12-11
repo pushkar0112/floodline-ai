@@ -1,0 +1,13 @@
+{
+  "master_volume": 0.7,
+  "ambient_volume": 0.45,
+  "sfx_volume": 0.75,
+  "muted": false,
+  "sfx_enabled": true,
+  "ambient_enabled": true,
+  "traffic_enabled": true,
+  "env_animation_enabled": true,
+  "weather_enabled": true,
+  "guided_mode_enabled": false,
+  "map_renderer": "isometric"
+}

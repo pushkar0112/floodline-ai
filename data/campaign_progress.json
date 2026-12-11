@@ -1,0 +1,29 @@
+{
+  "schema_version": "4.6",
+  "missions": {
+    "mission_1": {
+      "best_medal": "GOLD",
+      "best_protection_rate": 37.84,
+      "best_households_protected": 56,
+      "attempts": 4,
+      "completed": true
+    },
+    "mission_2": {
+      "best_medal": "NONE",
+      "best_protection_rate": 0.0,
+      "best_households_protected": 0,
+      "attempts": 0,
+      "completed": false
+    },
+    "mission_3": {
+      "best_medal": "NONE",
+      "best_protection_rate": 0.0,
+      "best_households_protected": 0,
+      "attempts": 0,
+      "completed": false
+    }
+  },
+  "practice_runs": 0,
+  "challenge_runs": 0,
+  "challenge_last_rainfall_mm": 350.0
+}

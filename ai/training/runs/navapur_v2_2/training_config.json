@@ -1,0 +1,11 @@
+{
+  "init_checkpoint": "ai/models/v2_1/flood_cnn_v2_1_best.pth",
+  "learning_rate": 2.5e-05,
+  "weight_decay": 0.0001,
+  "batch_size": 32,
+  "max_epochs": 80,
+  "early_stopping_patience": 15,
+  "canonical_weight": 2.25,
+  "variant_weight": 1.0,
+  "seed": 42
+}

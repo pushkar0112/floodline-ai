@@ -1,0 +1,215 @@
+{
+  "native_display_probe": {
+    "native_gui_available": false,
+    "returncode": 1,
+    "error": "pygame.error: No hardware accelerated renderers available",
+    "probe_ms": 285.31
+  },
+  "environment": {
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "python_version": "3.11.17"
+  },
+  "boot_ms": 39.95,
+  "model_latencies": {
+    "simulator": {
+      "source": "NUMERICAL_SIMULATOR_V1",
+      "runtime_backend": "NUMERICAL_SOLVER_V1",
+      "cold_ms": 4.528,
+      "warm_mean_ms": 3.983,
+      "warm_median_ms": 3.95,
+      "warm_p95_ms": 3.998
+    },
+    "v2_1_general": {
+      "source": "ONNX_V2_1",
+      "runtime_backend": "ONNX_RUNTIME",
+      "cold_ms": 318.252,
+      "warm_mean_ms": 1.079,
+      "warm_median_ms": 1.019,
+      "warm_p95_ms": 1.298
+    },
+    "v2_2_navapur": {
+      "source": "ONNX_V2_2",
+      "runtime_backend": "ONNX_RUNTIME",
+      "cold_ms": 3.112,
+      "warm_mean_ms": 1.151,
+      "warm_median_ms": 1.017,
+      "warm_p95_ms": 2.037
+    }
+  },
+  "headless_software_frames": {
+    "simulator": {
+      "menu": {
+        "mean_ms": 0.78,
+        "median_ms": 0.677,
+        "p95_ms": 0.73,
+        "median_unthrottled_fps": 1476.8,
+        "update_mean_ms": 0.002,
+        "draw_mean_ms": 0.507,
+        "flip_mean_ms": 0.271
+      },
+      "preparation": {
+        "mean_ms": 2.035,
+        "median_ms": 1.988,
+        "p95_ms": 2.1,
+        "median_unthrottled_fps": 503.0,
+        "update_mean_ms": 0.004,
+        "draw_mean_ms": 1.764,
+        "flip_mean_ms": 0.267
+      },
+      "intelligence": {
+        "mean_ms": 1.967,
+        "median_ms": 1.954,
+        "p95_ms": 2.007,
+        "median_unthrottled_fps": 511.9,
+        "update_mean_ms": 0.004,
+        "draw_mean_ms": 1.701,
+        "flip_mean_ms": 0.263
+      },
+      "what_if": {
+        "mean_ms": 2.173,
+        "median_ms": 2.162,
+        "p95_ms": 2.212,
+        "median_unthrottled_fps": 462.5,
+        "update_mean_ms": 0.003,
+        "draw_mean_ms": 1.908,
+        "flip_mean_ms": 0.262
+      },
+      "storm": {
+        "mean_ms": 1.827,
+        "median_ms": 1.809,
+        "p95_ms": 1.958,
+        "median_unthrottled_fps": 552.7,
+        "update_mean_ms": 0.212,
+        "draw_mean_ms": 1.348,
+        "flip_mean_ms": 0.268
+      },
+      "results": {
+        "mean_ms": 0.991,
+        "median_ms": 0.971,
+        "p95_ms": 1.003,
+        "median_unthrottled_fps": 1030.0,
+        "update_mean_ms": 0.002,
+        "draw_mean_ms": 0.726,
+        "flip_mean_ms": 0.263
+      }
+    },
+    "v2_1_general": {
+      "menu": {
+        "mean_ms": 0.653,
+        "median_ms": 0.652,
+        "p95_ms": 0.673,
+        "median_unthrottled_fps": 1533.4,
+        "update_mean_ms": 0.002,
+        "draw_mean_ms": 0.391,
+        "flip_mean_ms": 0.261
+      },
+      "preparation": {
+        "mean_ms": 1.947,
+        "median_ms": 1.944,
+        "p95_ms": 1.982,
+        "median_unthrottled_fps": 514.3,
+        "update_mean_ms": 0.003,
+        "draw_mean_ms": 1.68,
+        "flip_mean_ms": 0.263
+      },
+      "intelligence": {
+        "mean_ms": 2.033,
+        "median_ms": 2.027,
+        "p95_ms": 2.082,
+        "median_unthrottled_fps": 493.2,
+        "update_mean_ms": 0.004,
+        "draw_mean_ms": 1.766,
+        "flip_mean_ms": 0.263
+      },
+      "what_if": {
+        "mean_ms": 2.424,
+        "median_ms": 2.419,
+        "p95_ms": 2.473,
+        "median_unthrottled_fps": 413.4,
+        "update_mean_ms": 0.003,
+        "draw_mean_ms": 2.132,
+        "flip_mean_ms": 0.289
+      },
+      "storm": {
+        "mean_ms": 1.884,
+        "median_ms": 1.856,
+        "p95_ms": 1.992,
+        "median_unthrottled_fps": 538.8,
+        "update_mean_ms": 0.219,
+        "draw_mean_ms": 1.389,
+        "flip_mean_ms": 0.276
+      },
+      "results": {
+        "mean_ms": 0.995,
+        "median_ms": 0.991,
+        "p95_ms": 1.021,
+        "median_unthrottled_fps": 1008.6,
+        "update_mean_ms": 0.002,
+        "draw_mean_ms": 0.725,
+        "flip_mean_ms": 0.268
+      }
+    },
+    "v2_2_navapur": {
+      "menu": {
+        "mean_ms": 0.657,
+        "median_ms": 0.654,
+        "p95_ms": 0.681,
+        "median_unthrottled_fps": 1528.6,
+        "update_mean_ms": 0.002,
+        "draw_mean_ms": 0.394,
+        "flip_mean_ms": 0.261
+      },
+      "preparation": {
+        "mean_ms": 1.942,
+        "median_ms": 1.942,
+        "p95_ms": 1.977,
+        "median_unthrottled_fps": 514.9,
+        "update_mean_ms": 0.003,
+        "draw_mean_ms": 1.675,
+        "flip_mean_ms": 0.264
+      },
+      "intelligence": {
+        "mean_ms": 2.009,
+        "median_ms": 2.005,
+        "p95_ms": 2.07,
+        "median_unthrottled_fps": 498.8,
+        "update_mean_ms": 0.004,
+        "draw_mean_ms": 1.742,
+        "flip_mean_ms": 0.263
+      },
+      "what_if": {
+        "mean_ms": 2.42,
+        "median_ms": 2.416,
+        "p95_ms": 2.458,
+        "median_unthrottled_fps": 414.0,
+        "update_mean_ms": 0.003,
+        "draw_mean_ms": 2.128,
+        "flip_mean_ms": 0.288
+      },
+      "storm": {
+        "mean_ms": 1.893,
+        "median_ms": 1.868,
+        "p95_ms": 1.986,
+        "median_unthrottled_fps": 535.3,
+        "update_mean_ms": 0.22,
+        "draw_mean_ms": 1.397,
+        "flip_mean_ms": 0.276
+      },
+      "results": {
+        "mean_ms": 0.995,
+        "median_ms": 0.993,
+        "p95_ms": 1.022,
+        "median_unthrottled_fps": 1007.5,
+        "update_mean_ms": 0.002,
+        "draw_mean_ms": 0.724,
+        "flip_mean_ms": 0.269
+      }
+    }
+  },
+  "memory_mb": {
+    "boot_current_mb": 0.28,
+    "post_session_current_mb": 0.33,
+    "session_peak_mb": 0.99
+  }
+}

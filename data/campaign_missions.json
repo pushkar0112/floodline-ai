@@ -1,0 +1,90 @@
+{
+  "schema_version": "4.6",
+  "missions": [
+    {
+      "id": "practice",
+      "order": 0,
+      "title": "Practice — Become Commissioner",
+      "short_title": "Practice Drill",
+      "subtitle": "Unscored Onboarding • 145 mm Squall",
+      "rainfall_mm": 145.0,
+      "budget_lakhs": 120,
+      "scored": false,
+      "custom_rainfall": false,
+      "requires_completed_ids": [],
+      "objective": "Explore districts, practice selecting & confirming flood interventions within ₹120L, and run a calm 145 mm monsoon simulation.",
+      "medals": null
+    },
+    {
+      "id": "mission_1",
+      "order": 1,
+      "title": "Mission 1 — Drainage Emergency",
+      "short_title": "Mission 1",
+      "subtitle": "300 mm Heavy Rain • First Urban Surge",
+      "rainfall_mm": 300.0,
+      "budget_lakhs": 120,
+      "scored": true,
+      "custom_rainfall": false,
+      "requires_completed_ids": [],
+      "objective": "Protect exposed Navapur households during a 300 mm heavy rain emergency using ₹120L.",
+      "medals": {
+        "bronze_pct": 5.0,
+        "silver_pct": 15.0,
+        "gold_pct": 30.0
+      }
+    },
+    {
+      "id": "mission_2",
+      "order": 2,
+      "title": "Mission 2 — The Extreme Monsoon",
+      "short_title": "Mission 2",
+      "subtitle": "450 mm Extreme Surge • Basin Overflow",
+      "rainfall_mm": 450.0,
+      "budget_lakhs": 120,
+      "scored": true,
+      "custom_rainfall": false,
+      "requires_completed_ids": ["mission_1"],
+      "objective": "Prioritize scarce ₹120L funds across congested districts as a 450 mm surge threatens Central & South basins.",
+      "medals": {
+        "bronze_pct": 5.0,
+        "silver_pct": 15.0,
+        "gold_pct": 30.0
+      }
+    },
+    {
+      "id": "mission_3",
+      "order": 3,
+      "title": "Mission 3 — Catastrophic Basin",
+      "short_title": "Mission 3",
+      "subtitle": "600 mm Catastrophic Deluge • Peak Triage",
+      "rainfall_mm": 600.0,
+      "budget_lakhs": 120,
+      "scored": true,
+      "custom_rainfall": false,
+      "requires_completed_ids": ["mission_2"],
+      "objective": "Maximize household protection against an extreme 600 mm deluge where ₹120L triage caps near 29.5%.",
+      "medals": {
+        "bronze_pct": 5.0,
+        "silver_pct": 15.0,
+        "gold_pct": 25.0
+      },
+      "medal_note": "Gold threshold calibrated from 30% to 25% based on simulator triage ceiling (233 / 791 = 29.46%) under ₹120L budget."
+    },
+    {
+      "id": "challenge",
+      "order": 4,
+      "title": "Commissioner's Challenge",
+      "short_title": "Challenge",
+      "subtitle": "Unlocked Freeplay • Custom 100–600 mm",
+      "rainfall_mm": 350.0,
+      "min_rainfall_mm": 100.0,
+      "max_rainfall_mm": 600.0,
+      "budget_lakhs": 120,
+      "scored": false,
+      "custom_rainfall": true,
+      "requires_completed_ids": ["mission_1", "mission_2", "mission_3"],
+      "objective": "Experiment with any custom rainfall from 100 to 600 mm outside scored campaign progression.",
+      "medals": null
+    }
+  ]
+}
